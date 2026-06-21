@@ -272,3 +272,243 @@ class TestListReports:
         f2.write_text("new")
         reports = generator.list_reports()
         assert reports[0].name == "new.xlsx"
+
+
+# ---------------------------------------------------------------------------
+# export_excel — extra branches (channels, comments, snapshots)
+# ---------------------------------------------------------------------------
+
+
+class TestExportExcelAllSheets:
+    """Cover the channels/comments/snapshots .to_excel() branches."""
+
+    def _mock_writer(self) -> MagicMock:
+        mw = MagicMock()
+        mw.__enter__ = MagicMock(return_value=MagicMock())
+        mw.__exit__ = MagicMock(return_value=False)
+        return mw
+
+    @patch("src.reporting.report_generator.pd.ExcelWriter")
+    def test_export_with_channels(
+        self,
+        mock_ew: MagicMock,
+        generator: ReportGenerator,
+        sample_channels_df: pd.DataFrame,
+    ) -> None:
+        mock_ew.return_value = self._mock_writer()
+        with patch("pandas.DataFrame.to_excel"), \
+             patch.dict("sys.modules", {"openpyxl": MagicMock()}):
+            result = generator.export_excel(channels=sample_channels_df, filename="ch_test")
+        assert result.suffix == ".xlsx"
+
+    @patch("src.reporting.report_generator.pd.ExcelWriter")
+    def test_export_with_comments(
+        self,
+        mock_ew: MagicMock,
+        generator: ReportGenerator,
+        sample_comments_df: pd.DataFrame,
+    ) -> None:
+        mock_ew.return_value = self._mock_writer()
+        with patch("pandas.DataFrame.to_excel"), \
+             patch.dict("sys.modules", {"openpyxl": MagicMock()}):
+            result = generator.export_excel(comments=sample_comments_df, filename="cm_test")
+        assert result.suffix == ".xlsx"
+
+    @patch("src.reporting.report_generator.pd.ExcelWriter")
+    def test_export_with_snapshots(
+        self,
+        mock_ew: MagicMock,
+        generator: ReportGenerator,
+    ) -> None:
+        snapshots_df = pd.DataFrame(
+            [{"snapshot_id": 1, "video_id": "v1", "view_count": 1000}]
+        )
+        mock_ew.return_value = self._mock_writer()
+        with patch("pandas.DataFrame.to_excel"), \
+             patch.dict("sys.modules", {"openpyxl": MagicMock()}):
+            result = generator.export_excel(snapshots=snapshots_df, filename="snap_test")
+        assert result.suffix == ".xlsx"
+
+    @patch("src.reporting.report_generator.pd.ExcelWriter")
+    def test_export_all_sheets(
+        self,
+        mock_ew: MagicMock,
+        generator: ReportGenerator,
+        sample_videos_df: pd.DataFrame,
+        sample_channels_df: pd.DataFrame,
+        sample_comments_df: pd.DataFrame,
+    ) -> None:
+        snapshots_df = pd.DataFrame(
+            [{"snapshot_id": 1, "video_id": "v1", "view_count": 1000}]
+        )
+        mock_ew.return_value = self._mock_writer()
+        with patch("pandas.DataFrame.to_excel"), \
+             patch.dict("sys.modules", {"openpyxl": MagicMock()}):
+            result = generator.export_excel(
+                videos=sample_videos_df,
+                channels=sample_channels_df,
+                comments=sample_comments_df,
+                snapshots=snapshots_df,
+                filename="all_test",
+            )
+        assert result.suffix == ".xlsx"
+
+
+# ---------------------------------------------------------------------------
+# export_pdf — real code path with mocked reportlab
+# ---------------------------------------------------------------------------
+
+
+class TestExportPdfReal:
+    """Cover the actual PDF generation path (lines 159-238) via mocked reportlab."""
+
+    def _make_reportlab_mock(self) -> dict:
+        """Build a sys.modules patch dict that stubs out all reportlab imports."""
+        colors_mock = MagicMock()
+        colors_mock.white = "white"
+        colors_mock.HexColor = MagicMock(return_value="#AABBCC")
+
+        rl_lib = MagicMock()
+        rl_lib.colors = colors_mock
+        rl_lib.pagesizes = MagicMock()
+        rl_lib.pagesizes.A4 = (595, 842)
+        rl_lib.pagesizes.letter = (612, 792)
+        rl_lib.styles = MagicMock()
+        rl_lib.units = MagicMock()
+        rl_lib.units.cm = 28.35
+
+        platypus_mock = MagicMock()
+        doc_mock = MagicMock()
+        platypus_mock.SimpleDocTemplate.return_value = doc_mock
+        platypus_mock.Paragraph = MagicMock(return_value=MagicMock())
+        platypus_mock.Spacer = MagicMock(return_value=MagicMock())
+        platypus_mock.Table = MagicMock(return_value=MagicMock())
+        platypus_mock.TableStyle = MagicMock(return_value=MagicMock())
+
+        return {
+            "reportlab": MagicMock(),
+            "reportlab.lib": rl_lib,
+            "reportlab.lib.colors": colors_mock,
+            "reportlab.lib.pagesizes": rl_lib.pagesizes,
+            "reportlab.lib.styles": rl_lib.styles,
+            "reportlab.lib.units": rl_lib.units,
+            "reportlab.platypus": platypus_mock,
+        }
+
+    def test_export_pdf_returns_pdf_path(
+        self,
+        generator: ReportGenerator,
+        summary_dict: dict,
+    ) -> None:
+        with patch.dict("sys.modules", self._make_reportlab_mock()):
+            result = generator.export_pdf(summary=summary_dict, filename="test_pdf")
+        assert result.suffix == ".pdf"
+        assert result.name == "test_pdf.pdf"
+
+    def test_export_pdf_in_config_dir(
+        self,
+        generator: ReportGenerator,
+        tmp_report_dir: Path,
+        summary_dict: dict,
+    ) -> None:
+        with patch.dict("sys.modules", self._make_reportlab_mock()):
+            result = generator.export_pdf(summary=summary_dict, filename="dir_test")
+        assert result.parent == tmp_report_dir
+
+    def test_export_pdf_with_top_videos(
+        self,
+        generator: ReportGenerator,
+        summary_dict: dict,
+    ) -> None:
+        top_videos = [
+            {"title": "Song A", "view_count": 1_000_000, "virality_score": 80.0},
+            {"title": "Song B", "view_count": 500_000, "virality_score": 60.0},
+        ]
+        with patch.dict("sys.modules", self._make_reportlab_mock()):
+            result = generator.export_pdf(
+                summary=summary_dict,
+                top_videos=top_videos,
+                filename="with_videos",
+            )
+        assert result.suffix == ".pdf"
+
+    def test_export_pdf_letter_page_size(
+        self,
+        tmp_report_dir: Path,
+        summary_dict: dict,
+    ) -> None:
+        cfg = ReportConfig(output_dir=tmp_report_dir, pdf_page_size="Letter")
+        gen = ReportGenerator(cfg)
+        with patch.dict("sys.modules", self._make_reportlab_mock()):
+            result = gen.export_pdf(summary=summary_dict, filename="letter_pdf")
+        assert result.suffix == ".pdf"
+
+    def test_export_pdf_raises_import_error_without_reportlab(
+        self,
+        generator: ReportGenerator,
+        summary_dict: dict,
+    ) -> None:
+        with patch.dict(
+            "sys.modules",
+            {
+                "reportlab": None,  # type: ignore[dict-item]
+                "reportlab.lib": None,  # type: ignore[dict-item]
+                "reportlab.lib.colors": None,  # type: ignore[dict-item]
+                "reportlab.lib.pagesizes": None,  # type: ignore[dict-item]
+                "reportlab.lib.styles": None,  # type: ignore[dict-item]
+                "reportlab.lib.units": None,  # type: ignore[dict-item]
+                "reportlab.platypus": None,  # type: ignore[dict-item]
+            },
+        ):
+            with pytest.raises(ImportError, match="reportlab"):
+                generator.export_pdf(summary=summary_dict)
+
+
+# ---------------------------------------------------------------------------
+# _build_summary_df — edge cases for subscriber_count and virality_score
+# ---------------------------------------------------------------------------
+
+
+class TestBuildSummaryDfExtra:
+    """Cover the virality_score and subscriber_count branches."""
+
+    def test_includes_avg_views_per_video(self, sample_videos_df: pd.DataFrame) -> None:
+        df = ReportGenerator._build_summary_df(sample_videos_df, None, None)
+        metrics = df["Metric"].tolist()
+        assert "Avg Views per Video" in metrics
+
+    def test_includes_avg_virality_score(self, sample_videos_df: pd.DataFrame) -> None:
+        df = ReportGenerator._build_summary_df(sample_videos_df, None, None)
+        metrics = df["Metric"].tolist()
+        assert "Avg Virality Score" in metrics
+
+    def test_includes_total_subscribers(
+        self, sample_channels_df: pd.DataFrame
+    ) -> None:
+        df = ReportGenerator._build_summary_df(None, sample_channels_df, None)
+        metrics = df["Metric"].tolist()
+        assert "Total Subscribers" in metrics
+
+    def test_videos_without_view_count_column(self) -> None:
+        """Videos DF without view_count should not crash."""
+        df_no_views = pd.DataFrame([{"video_id": "v1", "title": "Song"}])
+        result = ReportGenerator._build_summary_df(df_no_views, None, None)
+        metrics = result["Metric"].tolist()
+        assert "Total Videos" in metrics
+        assert "Total Views" not in metrics
+
+    def test_channels_without_subscriber_count_column(self) -> None:
+        """Channels DF without subscriber_count should not crash."""
+        df_no_subs = pd.DataFrame([{"channel_id": "c1", "title": "Artist"}])
+        result = ReportGenerator._build_summary_df(None, df_no_subs, None)
+        metrics = result["Metric"].tolist()
+        assert "Total Channels" in metrics
+        assert "Total Subscribers" not in metrics
+
+    def test_comments_without_sentiment_label_column(self) -> None:
+        """Comments DF without sentiment_label should not crash."""
+        df_no_sent = pd.DataFrame([{"comment_id": "c1", "text": "hello"}])
+        result = ReportGenerator._build_summary_df(None, None, df_no_sent)
+        metrics = result["Metric"].tolist()
+        assert "Total Comments" in metrics
+        assert "Positive Comments" not in metrics
