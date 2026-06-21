@@ -1,0 +1,82 @@
+[
+  {
+    "id": "comment_thread_001",
+    "snippet": {
+      "videoId": "dQw4w9WgXcQ",
+      "topLevelComment": {
+        "id": "comment_001",
+        "snippet": {
+          "videoId": "dQw4w9WgXcQ",
+          "textDisplay": "Bài hát này hay quá! Nghe hoài không chán 🎵❤️",
+          "authorDisplayName": "Nguyễn Văn A",
+          "likeCount": 1520,
+          "publishedAt": "2024-01-10T08:30:00Z"
+        }
+      }
+    }
+  },
+  {
+    "id": "comment_thread_002",
+    "snippet": {
+      "videoId": "dQw4w9WgXcQ",
+      "topLevelComment": {
+        "id": "comment_002",
+        "snippet": {
+          "videoId": "dQw4w9WgXcQ",
+          "textDisplay": "Bài này dở lắm, không hay chút nào 😤",
+          "authorDisplayName": "Trần Thị B",
+          "likeCount": 12,
+          "publishedAt": "2024-01-11T09:00:00Z"
+        }
+      }
+    }
+  },
+  {
+    "id": "comment_thread_003",
+    "snippet": {
+      "videoId": "dQw4w9WgXcQ",
+      "topLevelComment": {
+        "id": "comment_003",
+        "snippet": {
+          "videoId": "dQw4w9WgXcQ",
+          "textDisplay": "I love this song so much! Sơn Tùng is amazing!",
+          "authorDisplayName": "International Fan",
+          "likeCount": 890,
+          "publishedAt": "2024-01-12T14:00:00Z"
+        }
+      }
+    }
+  },
+  {
+    "id": "comment_thread_004",
+    "snippet": {
+      "videoId": "dQw4w9WgXcQ",
+      "topLevelComment": {
+        "id": "comment_004",
+        "snippet": {
+          "videoId": "dQw4w9WgXcQ",
+          "textDisplay": "2024 vẫn đang nghe lại 🔥",
+          "authorDisplayName": "Music Lover",
+          "likeCount": 456,
+          "publishedAt": "2024-03-01T20:00:00Z"
+        }
+      }
+    }
+  },
+  {
+    "id": "comment_thread_005",
+    "snippet": {
+      "videoId": "abc123def456",
+      "topLevelComment": {
+        "id": "comment_005",
+        "snippet": {
+          "videoId": "abc123def456",
+          "textDisplay": "",
+          "authorDisplayName": "Empty Comment User",
+          "likeCount": 0,
+          "publishedAt": "2024-01-13T10:00:00Z"
+        }
+      }
+    }
+  }
+]

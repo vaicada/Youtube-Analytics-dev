@@ -1,0 +1,136 @@
+# YouTube Music Analytics — Cursor Rules
+
+You are working on a Python data analytics project that collects YouTube music data and visualizes it via Streamlit.
+
+## Stack
+Python 3.11 · YouTube Data API v3 · SQLite · SQLAlchemy · Alembic · pandas · underthesea · Streamlit · pytest
+
+## Mandatory Coding Rules
+
+### Style
+- Follow PEP 8 strictly
+- Type annotations required on ALL function signatures
+- Use `black` (line-length=88) and `isort` (profile="black") formatting
+- Use `ruff` for linting, `mypy` for type checking
+- Functions < 50 lines, files < 400 lines, nesting < 4 levels
+
+### Naming
+- Variables/functions: `snake_case`
+- Classes: `PascalCase`
+- Constants: `UPPER_SNAKE_CASE`
+- Booleans: prefix `is_`, `has_`, `should_`, `can_`
+- Never use single-letter variables except loop counters
+
+### Python Patterns
+- Use `@dataclass(frozen=True)` for immutable data models
+- Use `Protocol` for interfaces (see `src/interfaces.py`)
+- Use context managers for DB sessions and file I/O
+- Use generators for large data processing (never load all rows into RAM)
+- Use `concurrent.futures.ThreadPoolExecutor` for parallel API crawling
+- Custom exceptions from `src/exceptions.py` — never bare `Exception`
+- Use `logging` module — never `print()` in production code
+
+### Security (NEVER violate)
+- NO hardcoded API keys — use `os.environ` with `python-dotenv`
+- Validate all YouTube API responses via `src/etl/validators.py`
+- SQL via SQLAlchemy ORM only — no f-string SQL queries
+- Run `bandit -r src/` before committing
+
+## Testing Rules (TDD)
+
+Always write test BEFORE implementation:
+1. Write failing test (RED)
+2. Write minimal code to pass (GREEN)
+3. Refactor (IMPROVE)
+4. Coverage must reach 80%+
+
+```python
+# tests/conftest.py provides:
+# - test_db         → SQLite :memory: with all tables
+# - mock_youtube_api → Mock YouTube API responses (no quota used)
+# - sample_video_data → dict with realistic video data
+```
+
+Use `@pytest.mark.parametrize` for functions with multiple input/output scenarios (especially virality score, validators, transformers).
+
+## YouTube API Quota
+
+**10,000 units/day limit. CRITICAL:**
+- `search.list` = 100 units → use max once per crawl session
+- `videos.list` = 1 unit per request, batch up to **50 IDs**
+- Always batch: `id=",".join(video_ids[:50])` in a single call
+
+## Key Patterns to Always Use
+
+### Batch API calls
+```python
+for batch in chunks(video_ids, size=50):
+    response = yt.videos().list(
+        part="snippet,statistics,contentDetails",
+        id=",".join(batch)
+    ).execute()
+```
+
+### Repository Pattern
+```python
+# Use repository classes — never raw session.query in business logic
+video_repo = VideoRepository(session_factory)
+video_repo.save_videos(videos)
+existing = video_repo.get_existing_video_ids()
+```
+
+### Context Manager for DB
+```python
+with db_manager.session() as session:
+    session.add(video)
+    # auto commit/rollback
+```
+
+### Custom Exceptions
+```python
+from src.exceptions import APIQuotaExceededError, DataValidationError
+try:
+    response = yt_client.get_videos_batch(ids)
+except APIQuotaExceededError:
+    logger.error("Daily quota exceeded — stopping crawl")
+    raise
+```
+
+## Project Structure Quick Reference
+
+```
+src/exceptions.py     ← Use these exception classes
+src/interfaces.py     ← Protocol interfaces for type safety
+src/crawler/
+  youtube_client.py   ← Retry + rate limit + batch + quota tracking
+  video_crawler.py    ← search → batch → ETL
+  filters.py          ← Pre-filter irrelevant results
+src/etl/
+  validators.py       ← Validate raw API dicts FIRST
+  transformer.py      ← Clean and normalize
+  loader.py           ← Batch upsert with dedup
+src/database/
+  repository.py       ← Data access layer
+  models.py           ← SQLAlchemy ORM
+src/analysis/
+  virality.py         ← Score 0–100, log-normalized
+tests/conftest.py     ← Shared fixtures
+```
+
+## Verification Before Commit
+
+```bash
+make verify
+# = black + isort + ruff + mypy + pytest --cov + bandit
+# All must PASS. Coverage must be >= 80%.
+```
+
+## Commit Format
+
+```
+feat(crawler): description
+fix(etl): description
+test(analysis): description
+refactor(db): description
+docs: description
+```

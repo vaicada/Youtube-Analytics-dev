@@ -1,0 +1,61 @@
+crawl:
+  # Từ khoá tìm kiếm (thay đổi theo nhu cầu)
+  keywords:
+    # Nghệ sĩ V-pop lớn
+    - "Mỹ Tâm official MV"
+    - "Đen Vâu rap"
+    - "Binz rapper Vietnam"
+    - "Wren Evans singer"
+    - "Dương Domic MV"
+    - "Orange Việt Nam ca sĩ"
+    - "Obito rapper MV"
+    - "Hieuthuhai rap"
+    - "GREY D singer Vietnam"
+    - "Vũ Cát Tường MV"
+    # Thể loại & xu hướng
+    - "nhạc EDM Việt Nam 2026"
+    - "lo-fi việt nam chill"
+    - "nhạc phim Việt Nam hay"
+    - "ost phim việt nam"
+    - "cover song việt hay nhất"
+    - "acoustic việt nam 2026"
+
+  # Chỉ lấy video thuộc category Music (ID = 10)
+  category_id: 10
+
+  # Số video tối đa mỗi từ khoá
+  max_results_per_query: 50
+
+  # Số comments tối đa mỗi video
+  max_comments_per_video: 100
+
+  # Batch size cho videos.list (max 50 theo YouTube API)
+  batch_size: 50
+
+  # Khoảng cách tối thiểu giữa các API calls (giây)
+  rate_limit_seconds: 1.0
+
+  # Số lần retry khi gặp lỗi
+  max_retries: 3
+
+  # Ngôn ngữ được phép (để trống = không lọc)
+  allowed_languages:
+    - "vi"
+    - "en"
+
+quota:
+  # Giới hạn API units/ngày (free tier = 10,000)
+  daily_limit: 10000
+  # Ngưỡng cảnh báo (dừng crawl khi đạt)
+  warning_threshold: 9000
+
+database:
+  url: "sqlite:///data/music_analytics.db"
+  # Bật echo SQL queries khi debug
+  echo: false
+
+scheduler:
+  # Crawl tự động lúc 2 giờ sáng mỗi ngày
+  cron: "0 2 * * *"
+  # Chụp snapshot metrics mỗi 6 tiếng
+  snapshot_cron: "0 */6 * * *"

@@ -1,0 +1,291 @@
+2026-06-08 00:51:08,143 [INFO] __main__ (main.py:107): Starting YouTube Music Analytics � mode: crawl
+2026-06-08 00:51:08,568 [INFO] src.database.db_manager (db_manager.py:48): Database tables created/verified
+2026-06-08 00:51:08,573 [INFO] src.crawler.youtube_client (youtube_client.py:88): YouTubeClient initialized (quota_limit=10000)
+2026-06-08 00:51:21,420 [INFO] __main__ (main.py:107): Starting YouTube Music Analytics — mode: crawl
+2026-06-08 00:51:21,698 [INFO] __main__ (main.py:146): Keywords: ['V-pop 2024', 'nhạc việt 2024', 'vpop trending'] | max_results=50 | max_comments=100
+2026-06-08 00:51:21,708 [INFO] src.database.db_manager (db_manager.py:48): Database tables created/verified
+2026-06-08 00:51:21,711 [INFO] src.crawler.youtube_client (youtube_client.py:88): YouTubeClient initialized (quota_limit=10000)
+2026-06-08 00:51:21,721 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='V-pop 2024' max_results=50
+2026-06-08 00:51:22,305 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='V-pop 2024' found 50 IDs (units_used=100)
+2026-06-08 00:51:22,306 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 50 new IDs (skipped 0 already in DB)
+2026-06-08 00:51:23,010 [INFO] src.database.repository (repository.py:106): save_videos: 50 total, 50 new, 0 skipped (duplicates)
+2026-06-08 00:51:23,017 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=50 new=50 skipped=0
+2026-06-08 00:51:23,038 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='nhạc việt 2024' max_results=50
+2026-06-08 00:51:24,023 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='nhạc việt 2024' found 50 IDs (units_used=201)
+2026-06-08 00:51:24,024 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 41 new IDs (skipped 9 already in DB)
+2026-06-08 00:51:24,910 [INFO] src.database.repository (repository.py:106): save_videos: 41 total, 41 new, 0 skipped (duplicates)
+2026-06-08 00:51:24,916 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=41 new=41 skipped=9
+2026-06-08 00:51:24,945 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='vpop trending' max_results=50
+2026-06-08 00:51:26,143 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='vpop trending' found 50 IDs (units_used=302)
+2026-06-08 00:51:26,145 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 32 new IDs (skipped 18 already in DB)
+2026-06-08 00:51:26,890 [INFO] src.database.repository (repository.py:106): save_videos: 32 total, 32 new, 0 skipped (duplicates)
+2026-06-08 00:51:26,897 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=32 new=32 skipped=18
+2026-06-08 00:51:26,940 [INFO] src.crawler.channel_crawler (channel_crawler.py:95): ChannelCrawler: 72 new IDs (skipped 0 already in DB)
+2026-06-08 00:51:28,818 [INFO] src.database.repository (repository.py:170): save_channels: 72 total, 72 new, 0 skipped
+2026-06-08 00:51:28,824 [INFO] src.crawler.channel_crawler (channel_crawler.py:122): ChannelCrawler done: found=72 fetched=72 new=72 skipped=0
+2026-06-08 00:51:50,772 [WARNING] googleapiclient.http (http.py:140): Encountered 403 Forbidden with reason "commentsDisabled"
+2026-06-08 00:51:50,773 [INFO] src.crawler.comment_crawler (comment_crawler.py:141): Comments disabled for video 'UCXao7aTDQM' — skipping
+2026-06-08 00:52:18,813 [INFO] src.crawler.comment_crawler (comment_crawler.py:110): CommentCrawler done: processed=49 skipped=1 new=3917
+2026-06-08 00:52:18,856 [INFO] src.database.repository (repository.py:380): save_snapshots_bulk: inserted 123 snapshots
+2026-06-08 00:54:28,852 [INFO] __main__ (main.py:107): Starting YouTube Music Analytics — mode: crawl
+2026-06-08 00:54:29,125 [INFO] __main__ (main.py:146): Keywords: ['V-pop 2025', 'nhạc trẻ 2025', 'bài hát hot 2024 2025', 'Sơn Tùng MTP 2024', 'Erik ca sĩ', 'Hòa Minzy mới nhất', 'Bích Phương MV', 'Jack J97 MV', 'Tăng Duy Tân 2024', 'Mono singer Vietnam', 'tlinh rap việt', 'nhạc ballad việt hay nhất', 'rap việt 2024 2025', 'indie việt mới nhất', 'nhạc trữ tình việt nam'] | max_results=50 | max_comments=100
+2026-06-08 00:54:29,135 [INFO] src.database.db_manager (db_manager.py:48): Database tables created/verified
+2026-06-08 00:54:29,138 [INFO] src.crawler.youtube_client (youtube_client.py:88): YouTubeClient initialized (quota_limit=10000)
+2026-06-08 00:54:29,148 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='V-pop 2025' max_results=50
+2026-06-08 00:54:29,732 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='V-pop 2025' found 50 IDs (units_used=100)
+2026-06-08 00:54:29,733 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 25 new IDs (skipped 25 already in DB)
+2026-06-08 00:54:30,322 [INFO] src.database.repository (repository.py:106): save_videos: 25 total, 25 new, 0 skipped (duplicates)
+2026-06-08 00:54:30,328 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=25 new=25 skipped=25
+2026-06-08 00:54:30,368 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='nhạc trẻ 2025' max_results=50
+2026-06-08 00:54:31,468 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='nhạc trẻ 2025' found 50 IDs (units_used=201)
+2026-06-08 00:54:31,469 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 41 new IDs (skipped 9 already in DB)
+2026-06-08 00:54:32,315 [INFO] src.database.repository (repository.py:106): save_videos: 41 total, 41 new, 0 skipped (duplicates)
+2026-06-08 00:54:32,320 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=41 new=41 skipped=9
+2026-06-08 00:54:32,367 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='bài hát hot 2024 2025' max_results=50
+2026-06-08 00:54:33,550 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='bài hát hot 2024 2025' found 48 IDs (units_used=302)
+2026-06-08 00:54:33,551 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 29 new IDs (skipped 19 already in DB)
+2026-06-08 00:54:34,285 [INFO] src.database.repository (repository.py:106): save_videos: 29 total, 29 new, 0 skipped (duplicates)
+2026-06-08 00:54:34,290 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=48 fetched=29 new=29 skipped=19
+2026-06-08 00:54:34,343 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='Sơn Tùng MTP 2024' max_results=50
+2026-06-08 00:54:35,450 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='Sơn Tùng MTP 2024' found 50 IDs (units_used=403)
+2026-06-08 00:54:35,450 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 47 new IDs (skipped 3 already in DB)
+2026-06-08 00:54:36,410 [INFO] src.database.repository (repository.py:106): save_videos: 47 total, 47 new, 0 skipped (duplicates)
+2026-06-08 00:54:36,418 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=47 new=47 skipped=3
+2026-06-08 00:54:36,529 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='Erik ca sĩ' max_results=50
+2026-06-08 00:54:37,427 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='Erik ca sĩ' found 49 IDs (units_used=504)
+2026-06-08 00:54:37,427 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 48 new IDs (skipped 1 already in DB)
+2026-06-08 00:54:38,366 [INFO] src.database.repository (repository.py:106): save_videos: 48 total, 48 new, 0 skipped (duplicates)
+2026-06-08 00:54:38,373 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=49 fetched=48 new=48 skipped=1
+2026-06-08 00:54:38,474 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='Hòa Minzy mới nhất' max_results=50
+2026-06-08 00:54:39,431 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='Hòa Minzy mới nhất' found 50 IDs (units_used=605)
+2026-06-08 00:54:39,432 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 48 new IDs (skipped 2 already in DB)
+2026-06-08 00:54:40,385 [INFO] src.database.repository (repository.py:106): save_videos: 48 total, 48 new, 0 skipped (duplicates)
+2026-06-08 00:54:40,392 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=48 new=48 skipped=2
+2026-06-08 00:54:40,541 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='Bích Phương MV' max_results=50
+2026-06-08 00:54:41,444 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='Bích Phương MV' found 50 IDs (units_used=706)
+2026-06-08 00:54:41,445 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 50 new IDs (skipped 0 already in DB)
+2026-06-08 00:54:42,371 [INFO] src.database.repository (repository.py:106): save_videos: 50 total, 50 new, 0 skipped (duplicates)
+2026-06-08 00:54:42,377 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=50 new=50 skipped=0
+2026-06-08 00:54:42,516 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='Jack J97 MV' max_results=50
+2026-06-08 00:54:43,408 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='Jack J97 MV' found 50 IDs (units_used=807)
+2026-06-08 00:54:43,410 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 50 new IDs (skipped 0 already in DB)
+2026-06-08 00:54:44,371 [INFO] src.database.repository (repository.py:106): save_videos: 50 total, 50 new, 0 skipped (duplicates)
+2026-06-08 00:54:44,379 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=50 new=50 skipped=0
+2026-06-08 00:54:44,542 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='Tăng Duy Tân 2024' max_results=50
+2026-06-08 00:54:45,432 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='Tăng Duy Tân 2024' found 50 IDs (units_used=908)
+2026-06-08 00:54:45,433 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 47 new IDs (skipped 3 already in DB)
+2026-06-08 00:54:46,374 [INFO] src.database.repository (repository.py:106): save_videos: 47 total, 47 new, 0 skipped (duplicates)
+2026-06-08 00:54:46,381 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=47 new=47 skipped=3
+2026-06-08 00:54:46,548 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='Mono singer Vietnam' max_results=50
+2026-06-08 00:54:47,432 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='Mono singer Vietnam' found 49 IDs (units_used=1009)
+2026-06-08 00:54:47,433 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 47 new IDs (skipped 2 already in DB)
+2026-06-08 00:54:48,372 [INFO] src.database.repository (repository.py:106): save_videos: 47 total, 47 new, 0 skipped (duplicates)
+2026-06-08 00:54:48,379 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=49 fetched=47 new=47 skipped=2
+2026-06-08 00:54:48,569 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='tlinh rap việt' max_results=50
+2026-06-08 00:54:49,410 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='tlinh rap việt' found 50 IDs (units_used=1110)
+2026-06-08 00:54:49,412 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 49 new IDs (skipped 1 already in DB)
+2026-06-08 00:54:50,402 [INFO] src.database.repository (repository.py:106): save_videos: 49 total, 49 new, 0 skipped (duplicates)
+2026-06-08 00:54:50,410 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=49 new=49 skipped=1
+2026-06-08 00:54:50,614 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='nhạc ballad việt hay nhất' max_results=50
+2026-06-08 00:54:51,497 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='nhạc ballad việt hay nhất' found 50 IDs (units_used=1211)
+2026-06-08 00:54:51,499 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 37 new IDs (skipped 13 already in DB)
+2026-06-08 00:54:52,369 [INFO] src.database.repository (repository.py:106): save_videos: 37 total, 37 new, 0 skipped (duplicates)
+2026-06-08 00:54:52,377 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=37 new=37 skipped=13
+2026-06-08 00:54:52,573 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='rap việt 2024 2025' max_results=50
+2026-06-08 00:54:53,489 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='rap việt 2024 2025' found 50 IDs (units_used=1312)
+2026-06-08 00:54:53,491 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 42 new IDs (skipped 8 already in DB)
+2026-06-08 00:54:54,340 [INFO] src.database.repository (repository.py:106): save_videos: 42 total, 42 new, 0 skipped (duplicates)
+2026-06-08 00:54:54,349 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=42 new=42 skipped=8
+2026-06-08 00:54:54,551 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='indie việt mới nhất' max_results=50
+2026-06-08 00:54:55,462 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='indie việt mới nhất' found 50 IDs (units_used=1413)
+2026-06-08 00:54:55,464 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 42 new IDs (skipped 8 already in DB)
+2026-06-08 00:54:56,389 [INFO] src.database.repository (repository.py:106): save_videos: 42 total, 42 new, 0 skipped (duplicates)
+2026-06-08 00:54:56,398 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=42 new=42 skipped=8
+2026-06-08 00:54:56,612 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='nhạc trữ tình việt nam' max_results=50
+2026-06-08 00:54:57,470 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='nhạc trữ tình việt nam' found 50 IDs (units_used=1514)
+2026-06-08 00:54:57,472 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 48 new IDs (skipped 2 already in DB)
+2026-06-08 00:54:58,359 [INFO] src.database.repository (repository.py:106): save_videos: 48 total, 48 new, 0 skipped (duplicates)
+2026-06-08 00:54:58,368 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=48 new=48 skipped=2
+2026-06-08 00:54:58,596 [INFO] src.crawler.channel_crawler (channel_crawler.py:95): ChannelCrawler: 223 new IDs (skipped 72 already in DB)
+2026-06-08 00:55:03,267 [INFO] src.database.repository (repository.py:170): save_channels: 223 total, 223 new, 0 skipped
+2026-06-08 00:55:03,280 [INFO] src.crawler.channel_crawler (channel_crawler.py:122): ChannelCrawler done: found=295 fetched=223 new=223 skipped=72
+2026-06-08 00:55:53,309 [INFO] src.crawler.comment_crawler (comment_crawler.py:110): CommentCrawler done: processed=50 skipped=0 new=4059
+2026-06-08 00:55:53,502 [INFO] src.database.repository (repository.py:380): save_snapshots_bulk: inserted 773 snapshots
+2026-06-08 00:59:37,328 [INFO] __main__ (main.py:107): Starting YouTube Music Analytics — mode: crawl
+2026-06-08 00:59:37,615 [INFO] __main__ (main.py:146): Keywords: ['Mỹ Tâm official MV', 'Đen Vâu rap', 'Binz rapper Vietnam', 'Wren Evans singer', 'Dương Domic MV', 'Orange Việt Nam ca sĩ', 'Obito rapper MV', 'Hieuthuhai rap', 'GREY D singer Vietnam', 'Vũ Cát Tường MV', 'nhạc EDM Việt Nam 2024', 'lo-fi việt nam chill', 'nhạc phim Việt Nam hay', 'ost phim việt nam', 'cover song việt hay nhất', 'acoustic việt nam 2024'] | max_results=50 | max_comments=100
+2026-06-08 00:59:37,628 [INFO] src.database.db_manager (db_manager.py:48): Database tables created/verified
+2026-06-08 00:59:37,631 [INFO] src.crawler.youtube_client (youtube_client.py:88): YouTubeClient initialized (quota_limit=10000)
+2026-06-08 00:59:37,642 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='Mỹ Tâm official MV' max_results=50
+2026-06-08 00:59:38,206 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='Mỹ Tâm official MV' found 50 IDs (units_used=100)
+2026-06-08 00:59:38,209 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 47 new IDs (skipped 3 already in DB)
+2026-06-08 00:59:38,925 [INFO] src.database.repository (repository.py:106): save_videos: 47 total, 47 new, 0 skipped (duplicates)
+2026-06-08 00:59:38,931 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=47 new=47 skipped=3
+2026-06-08 00:59:39,117 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='Đen Vâu rap' max_results=50
+2026-06-08 00:59:39,932 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='Đen Vâu rap' found 49 IDs (units_used=201)
+2026-06-08 00:59:39,933 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 49 new IDs (skipped 0 already in DB)
+2026-06-08 00:59:40,895 [INFO] src.database.repository (repository.py:106): save_videos: 49 total, 49 new, 0 skipped (duplicates)
+2026-06-08 00:59:40,904 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=49 fetched=49 new=49 skipped=0
+2026-06-08 00:59:41,182 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='Binz rapper Vietnam' max_results=50
+2026-06-08 00:59:41,981 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='Binz rapper Vietnam' found 49 IDs (units_used=302)
+2026-06-08 00:59:41,984 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 47 new IDs (skipped 2 already in DB)
+2026-06-08 00:59:42,927 [INFO] src.database.repository (repository.py:106): save_videos: 47 total, 47 new, 0 skipped (duplicates)
+2026-06-08 00:59:42,933 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=49 fetched=47 new=47 skipped=2
+2026-06-08 00:59:43,225 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='Wren Evans singer' max_results=50
+2026-06-08 00:59:43,927 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='Wren Evans singer' found 49 IDs (units_used=403)
+2026-06-08 00:59:43,929 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 47 new IDs (skipped 2 already in DB)
+2026-06-08 00:59:44,902 [INFO] src.database.repository (repository.py:106): save_videos: 47 total, 47 new, 0 skipped (duplicates)
+2026-06-08 00:59:44,908 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=49 fetched=47 new=47 skipped=2
+2026-06-08 00:59:45,207 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='Dương Domic MV' max_results=50
+2026-06-08 00:59:45,919 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='Dương Domic MV' found 50 IDs (units_used=504)
+2026-06-08 00:59:45,921 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 46 new IDs (skipped 4 already in DB)
+2026-06-08 00:59:46,900 [INFO] src.database.repository (repository.py:106): save_videos: 46 total, 46 new, 0 skipped (duplicates)
+2026-06-08 00:59:46,909 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=46 new=46 skipped=4
+2026-06-08 00:59:47,239 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='Orange Việt Nam ca sĩ' max_results=50
+2026-06-08 00:59:47,970 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='Orange Việt Nam ca sĩ' found 49 IDs (units_used=605)
+2026-06-08 00:59:47,972 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 46 new IDs (skipped 3 already in DB)
+2026-06-08 00:59:48,915 [INFO] src.database.repository (repository.py:106): save_videos: 46 total, 46 new, 0 skipped (duplicates)
+2026-06-08 00:59:48,923 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=49 fetched=46 new=46 skipped=3
+2026-06-08 00:59:49,311 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='Obito rapper MV' max_results=50
+2026-06-08 00:59:50,005 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='Obito rapper MV' found 50 IDs (units_used=706)
+2026-06-08 00:59:50,007 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 48 new IDs (skipped 2 already in DB)
+2026-06-08 00:59:50,909 [INFO] src.database.repository (repository.py:106): save_videos: 48 total, 48 new, 0 skipped (duplicates)
+2026-06-08 00:59:50,918 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=48 new=48 skipped=2
+2026-06-08 00:59:51,308 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='Hieuthuhai rap' max_results=50
+2026-06-08 00:59:51,988 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='Hieuthuhai rap' found 49 IDs (units_used=807)
+2026-06-08 00:59:51,990 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 45 new IDs (skipped 4 already in DB)
+2026-06-08 00:59:52,879 [INFO] src.database.repository (repository.py:106): save_videos: 45 total, 45 new, 0 skipped (duplicates)
+2026-06-08 00:59:52,887 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=49 fetched=45 new=45 skipped=4
+2026-06-08 00:59:53,252 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='GREY D singer Vietnam' max_results=50
+2026-06-08 00:59:53,921 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='GREY D singer Vietnam' found 49 IDs (units_used=908)
+2026-06-08 00:59:53,923 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 44 new IDs (skipped 5 already in DB)
+2026-06-08 00:59:54,880 [INFO] src.database.repository (repository.py:106): save_videos: 44 total, 44 new, 0 skipped (duplicates)
+2026-06-08 00:59:54,889 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=49 fetched=44 new=44 skipped=5
+2026-06-08 00:59:55,310 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='Vũ Cát Tường MV' max_results=50
+2026-06-08 00:59:55,983 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='Vũ Cát Tường MV' found 50 IDs (units_used=1009)
+2026-06-08 00:59:55,986 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 50 new IDs (skipped 0 already in DB)
+2026-06-08 00:59:57,066 [INFO] src.database.repository (repository.py:106): save_videos: 50 total, 50 new, 0 skipped (duplicates)
+2026-06-08 00:59:57,074 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=50 new=50 skipped=0
+2026-06-08 00:59:57,516 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='nhạc EDM Việt Nam 2024' max_results=50
+2026-06-08 00:59:58,005 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='nhạc EDM Việt Nam 2024' found 50 IDs (units_used=1110)
+2026-06-08 00:59:58,007 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 30 new IDs (skipped 20 already in DB)
+2026-06-08 00:59:58,863 [INFO] src.database.repository (repository.py:106): save_videos: 30 total, 30 new, 0 skipped (duplicates)
+2026-06-08 00:59:58,871 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=30 new=30 skipped=20
+2026-06-08 00:59:59,332 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='lo-fi việt nam chill' max_results=50
+2026-06-08 01:00:00,088 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='lo-fi việt nam chill' found 50 IDs (units_used=1211)
+2026-06-08 01:00:00,090 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 43 new IDs (skipped 7 already in DB)
+2026-06-08 01:00:00,921 [INFO] src.database.repository (repository.py:106): save_videos: 43 total, 43 new, 0 skipped (duplicates)
+2026-06-08 01:00:00,927 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=43 new=43 skipped=7
+2026-06-08 01:00:01,216 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='nhạc phim Việt Nam hay' max_results=50
+2026-06-08 01:00:02,035 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='nhạc phim Việt Nam hay' found 50 IDs (units_used=1312)
+2026-06-08 01:00:02,036 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 43 new IDs (skipped 7 already in DB)
+2026-06-08 01:00:02,904 [INFO] src.database.repository (repository.py:106): save_videos: 43 total, 43 new, 0 skipped (duplicates)
+2026-06-08 01:00:02,910 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=43 new=43 skipped=7
+2026-06-08 01:00:03,204 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='ost phim việt nam' max_results=50
+2026-06-08 01:00:03,986 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='ost phim việt nam' found 50 IDs (units_used=1413)
+2026-06-08 01:00:03,988 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 24 new IDs (skipped 26 already in DB)
+2026-06-08 01:00:04,830 [INFO] src.database.repository (repository.py:106): save_videos: 24 total, 24 new, 0 skipped (duplicates)
+2026-06-08 01:00:04,836 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=24 new=24 skipped=26
+2026-06-08 01:00:05,139 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='cover song việt hay nhất' max_results=50
+2026-06-08 01:00:06,114 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='cover song việt hay nhất' found 50 IDs (units_used=1514)
+2026-06-08 01:00:06,116 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 34 new IDs (skipped 16 already in DB)
+2026-06-08 01:00:06,871 [INFO] src.database.repository (repository.py:106): save_videos: 34 total, 34 new, 0 skipped (duplicates)
+2026-06-08 01:00:06,877 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=34 new=34 skipped=16
+2026-06-08 01:00:07,183 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='acoustic việt nam 2024' max_results=50
+2026-06-08 01:00:08,109 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='acoustic việt nam 2024' found 50 IDs (units_used=1615)
+2026-06-08 01:00:08,111 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 29 new IDs (skipped 21 already in DB)
+2026-06-08 01:00:08,857 [INFO] src.database.repository (repository.py:106): save_videos: 29 total, 29 new, 0 skipped (duplicates)
+2026-06-08 01:00:08,863 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=29 new=29 skipped=21
+2026-06-08 01:00:09,175 [INFO] src.crawler.channel_crawler (channel_crawler.py:95): ChannelCrawler: 182 new IDs (skipped 295 already in DB)
+2026-06-08 01:00:12,798 [INFO] src.database.repository (repository.py:170): save_channels: 182 total, 182 new, 0 skipped
+2026-06-08 01:00:12,806 [INFO] src.crawler.channel_crawler (channel_crawler.py:122): ChannelCrawler done: found=477 fetched=182 new=182 skipped=295
+2026-06-08 01:00:50,788 [WARNING] googleapiclient.http (http.py:140): Encountered 403 Forbidden with reason "commentsDisabled"
+2026-06-08 01:00:50,788 [INFO] src.crawler.comment_crawler (comment_crawler.py:141): Comments disabled for video '0ZxEcH4tft8' — skipping
+2026-06-08 01:01:02,924 [INFO] src.crawler.comment_crawler (comment_crawler.py:110): CommentCrawler done: processed=49 skipped=1 new=4222
+2026-06-08 01:01:03,276 [INFO] src.database.repository (repository.py:380): save_snapshots_bulk: inserted 1445 snapshots
+2026-06-08 01:02:09,177 [INFO] __main__ (main.py:107): Starting YouTube Music Analytics — mode: crawl
+2026-06-08 01:02:09,458 [INFO] __main__ (main.py:146): Keywords: ['Mỹ Tâm official MV', 'Đen Vâu rap', 'Binz rapper Vietnam', 'Wren Evans singer', 'Dương Domic MV', 'Orange Việt Nam ca sĩ', 'Obito rapper MV', 'Hieuthuhai rap', 'GREY D singer Vietnam', 'Vũ Cát Tường MV', 'nhạc EDM Việt Nam 2024', 'lo-fi việt nam chill', 'nhạc phim Việt Nam hay', 'ost phim việt nam', 'cover song việt hay nhất', 'acoustic việt nam 2024'] | max_results=50 | max_comments=100
+2026-06-08 01:02:09,469 [INFO] src.database.db_manager (db_manager.py:48): Database tables created/verified
+2026-06-08 01:02:09,471 [INFO] src.crawler.youtube_client (youtube_client.py:88): YouTubeClient initialized (quota_limit=10000)
+2026-06-08 01:02:09,483 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='Mỹ Tâm official MV' max_results=50
+2026-06-08 01:02:10,042 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='Mỹ Tâm official MV' found 50 IDs (units_used=100)
+2026-06-08 01:02:10,045 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 25 new IDs (skipped 25 already in DB)
+2026-06-08 01:02:10,663 [INFO] src.database.repository (repository.py:106): save_videos: 25 total, 25 new, 0 skipped (duplicates)
+2026-06-08 01:02:10,669 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=25 new=25 skipped=25
+2026-06-08 01:02:10,999 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='Đen Vâu rap' max_results=50
+2026-06-08 01:02:11,749 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='Đen Vâu rap' found 49 IDs (units_used=201)
+2026-06-08 01:02:11,751 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 3 new IDs (skipped 46 already in DB)
+2026-06-08 01:02:12,569 [INFO] src.database.repository (repository.py:106): save_videos: 3 total, 3 new, 0 skipped (duplicates)
+2026-06-08 01:02:12,573 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=49 fetched=3 new=3 skipped=46
+2026-06-08 01:02:12,901 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='Binz rapper Vietnam' max_results=50
+2026-06-08 01:02:13,793 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='Binz rapper Vietnam' found 49 IDs (units_used=302)
+2026-06-08 01:02:13,796 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 1 new IDs (skipped 48 already in DB)
+2026-06-08 01:02:14,579 [INFO] src.database.repository (repository.py:106): save_videos: 1 total, 1 new, 0 skipped (duplicates)
+2026-06-08 01:02:14,582 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=49 fetched=1 new=1 skipped=48
+2026-06-08 01:02:14,898 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='Wren Evans singer' max_results=50
+2026-06-08 01:02:15,755 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='Wren Evans singer' found 49 IDs (units_used=403)
+2026-06-08 01:02:15,756 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 6 new IDs (skipped 43 already in DB)
+2026-06-08 01:02:16,594 [INFO] src.database.repository (repository.py:106): save_videos: 6 total, 6 new, 0 skipped (duplicates)
+2026-06-08 01:02:16,600 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=49 fetched=6 new=6 skipped=43
+2026-06-08 01:02:16,932 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='Dương Domic MV' max_results=50
+2026-06-08 01:02:17,786 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='Dương Domic MV' found 50 IDs (units_used=504)
+2026-06-08 01:02:17,788 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 1 new IDs (skipped 49 already in DB)
+2026-06-08 01:02:18,564 [INFO] src.database.repository (repository.py:106): save_videos: 1 total, 1 new, 0 skipped (duplicates)
+2026-06-08 01:02:18,568 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=1 new=1 skipped=49
+2026-06-08 01:02:19,149 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='Orange Việt Nam ca sĩ' max_results=50
+2026-06-08 01:02:19,694 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='Orange Việt Nam ca sĩ' found 49 IDs (units_used=605)
+2026-06-08 01:02:19,709 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 15 new IDs (skipped 34 already in DB)
+2026-06-08 01:02:20,618 [INFO] src.database.repository (repository.py:106): save_videos: 15 total, 15 new, 0 skipped (duplicates)
+2026-06-08 01:02:20,624 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=49 fetched=15 new=15 skipped=34
+2026-06-08 01:02:21,245 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='Obito rapper MV' max_results=50
+2026-06-08 01:02:21,784 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='Obito rapper MV' found 50 IDs (units_used=706)
+2026-06-08 01:02:21,786 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 4 new IDs (skipped 46 already in DB)
+2026-06-08 01:02:22,585 [INFO] src.database.repository (repository.py:106): save_videos: 4 total, 4 new, 0 skipped (duplicates)
+2026-06-08 01:02:22,590 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=4 new=4 skipped=46
+2026-06-08 01:02:23,098 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='Hieuthuhai rap' max_results=50
+2026-06-08 01:02:23,794 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='Hieuthuhai rap' found 49 IDs (units_used=807)
+2026-06-08 01:02:23,798 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 2 new IDs (skipped 47 already in DB)
+2026-06-08 01:02:24,567 [INFO] src.database.repository (repository.py:106): save_videos: 2 total, 2 new, 0 skipped (duplicates)
+2026-06-08 01:02:24,573 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=49 fetched=2 new=2 skipped=47
+2026-06-08 01:02:25,057 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='GREY D singer Vietnam' max_results=50
+2026-06-08 01:02:25,785 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='GREY D singer Vietnam' found 49 IDs (units_used=908)
+2026-06-08 01:02:25,788 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 7 new IDs (skipped 42 already in DB)
+2026-06-08 01:02:26,608 [INFO] src.database.repository (repository.py:106): save_videos: 7 total, 7 new, 0 skipped (duplicates)
+2026-06-08 01:02:26,614 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=49 fetched=7 new=7 skipped=42
+2026-06-08 01:02:27,097 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='Vũ Cát Tường MV' max_results=50
+2026-06-08 01:02:27,802 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='Vũ Cát Tường MV' found 50 IDs (units_used=1009)
+2026-06-08 01:02:27,805 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 8 new IDs (skipped 42 already in DB)
+2026-06-08 01:02:28,618 [INFO] src.database.repository (repository.py:106): save_videos: 8 total, 8 new, 0 skipped (duplicates)
+2026-06-08 01:02:28,625 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=8 new=8 skipped=42
+2026-06-08 01:02:29,094 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='nhạc EDM Việt Nam 2024' max_results=50
+2026-06-08 01:02:29,786 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='nhạc EDM Việt Nam 2024' found 50 IDs (units_used=1110)
+2026-06-08 01:02:29,789 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 0 new IDs (skipped 50 already in DB)
+2026-06-08 01:02:30,279 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='lo-fi việt nam chill' max_results=50
+2026-06-08 01:02:30,767 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='lo-fi việt nam chill' found 50 IDs (units_used=1210)
+2026-06-08 01:02:30,770 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 3 new IDs (skipped 47 already in DB)
+2026-06-08 01:02:31,570 [INFO] src.database.repository (repository.py:106): save_videos: 3 total, 3 new, 0 skipped (duplicates)
+2026-06-08 01:02:31,576 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=3 new=3 skipped=47
+2026-06-08 01:02:32,056 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='nhạc phim Việt Nam hay' max_results=50
+2026-06-08 01:02:32,842 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='nhạc phim Việt Nam hay' found 50 IDs (units_used=1311)
+2026-06-08 01:02:32,845 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 0 new IDs (skipped 50 already in DB)
+2026-06-08 01:02:33,327 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='ost phim việt nam' max_results=50
+2026-06-08 01:02:33,785 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='ost phim việt nam' found 50 IDs (units_used=1411)
+2026-06-08 01:02:33,787 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 0 new IDs (skipped 50 already in DB)
+2026-06-08 01:02:34,305 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='cover song việt hay nhất' max_results=50
+2026-06-08 01:02:34,810 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='cover song việt hay nhất' found 50 IDs (units_used=1511)
+2026-06-08 01:02:34,813 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 4 new IDs (skipped 46 already in DB)
+2026-06-08 01:02:35,574 [INFO] src.database.repository (repository.py:106): save_videos: 4 total, 4 new, 0 skipped (duplicates)
+2026-06-08 01:02:35,580 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=4 new=4 skipped=46
+2026-06-08 01:02:36,053 [INFO] src.crawler.video_crawler (video_crawler.py:82): Searching YouTube: query='acoustic việt nam 2024' max_results=50
+2026-06-08 01:02:36,854 [INFO] src.crawler.youtube_client (youtube_client.py:185): search_video_ids: query='acoustic việt nam 2024' found 50 IDs (units_used=1612)
+2026-06-08 01:02:36,857 [INFO] src.crawler.video_crawler (video_crawler.py:99): After dedup: 6 new IDs (skipped 44 already in DB)
+2026-06-08 01:02:37,600 [INFO] src.database.repository (repository.py:106): save_videos: 6 total, 6 new, 0 skipped (duplicates)
+2026-06-08 01:02:37,607 [INFO] src.crawler.video_crawler (video_crawler.py:126): Crawl complete: found=50 fetched=6 new=6 skipped=44
+2026-06-08 01:02:38,098 [INFO] src.crawler.channel_crawler (channel_crawler.py:95): ChannelCrawler: 17 new IDs (skipped 477 already in DB)
+2026-06-08 01:02:38,584 [INFO] src.database.repository (repository.py:170): save_channels: 17 total, 17 new, 0 skipped
+2026-06-08 01:02:38,590 [INFO] src.crawler.channel_crawler (channel_crawler.py:122): ChannelCrawler done: found=494 fetched=17 new=17 skipped=477
+2026-06-08 01:02:42,562 [WARNING] googleapiclient.http (http.py:140): Encountered 403 Forbidden with reason "commentsDisabled"
+2026-06-08 01:02:42,563 [INFO] src.crawler.comment_crawler (comment_crawler.py:141): Comments disabled for video 'zepHPnUDROE' — skipping
+2026-06-08 01:03:19,570 [WARNING] googleapiclient.http (http.py:140): Encountered 403 Forbidden with reason "commentsDisabled"
+2026-06-08 01:03:19,571 [INFO] src.crawler.comment_crawler (comment_crawler.py:141): Comments disabled for video 'A5f0LBEmhVk' — skipping
+2026-06-08 01:03:28,751 [INFO] src.crawler.comment_crawler (comment_crawler.py:110): CommentCrawler done: processed=48 skipped=2 new=3440
+2026-06-08 01:03:29,435 [INFO] src.database.repository (repository.py:380): save_snapshots_bulk: inserted 1530 snapshots

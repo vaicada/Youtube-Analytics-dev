@@ -1,0 +1,123 @@
+[
+  {
+    "kind": "youtube#video",
+    "id": "dQw4w9WgXcQ",
+    "snippet": {
+      "title": "Sơn Tùng M-TP | Muộn Rồi Mà Sao Còn (Official MV)",
+      "channelId": "UCjr3yGpBMC0LaLiD5oJqjAQ",
+      "publishedAt": "2021-12-10T10:00:00Z",
+      "categoryId": "10",
+      "tags": ["sơn tùng", "vpop", "nhạc việt", "muộn rồi mà sao còn"],
+      "defaultAudioLanguage": "vi",
+      "thumbnails": {
+        "high": {
+          "url": "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg"
+        }
+      }
+    },
+    "statistics": {
+      "viewCount": "200000000",
+      "likeCount": "3500000",
+      "commentCount": "120000"
+    },
+    "contentDetails": {
+      "duration": "PT4M2S"
+    }
+  },
+  {
+    "kind": "youtube#video",
+    "id": "abc123def456",
+    "snippet": {
+      "title": "HIEUTHUHAI - Ngủ Một Mình (prod. by Kewtiie)",
+      "channelId": "UCHieuThuHaiChannel",
+      "publishedAt": "2023-08-20T08:00:00Z",
+      "categoryId": "10",
+      "tags": ["hieuthuhai", "rap việt", "ngủ một mình", "vpop 2023"],
+      "defaultAudioLanguage": "vi",
+      "thumbnails": {
+        "high": {
+          "url": "https://i.ytimg.com/vi/abc123def456/hqdefault.jpg"
+        }
+      }
+    },
+    "statistics": {
+      "viewCount": "85000000",
+      "likeCount": "1200000",
+      "commentCount": "45000"
+    },
+    "contentDetails": {
+      "duration": "PT3M28S"
+    }
+  },
+  {
+    "kind": "youtube#video",
+    "id": "xyz789ghi012",
+    "snippet": {
+      "title": "tlinh - Này Anh Ơi ft. MCK (prod. Masew)",
+      "channelId": "UCtlinhOfficial",
+      "publishedAt": "2022-11-05T06:00:00Z",
+      "categoryId": "10",
+      "tags": ["tlinh", "mck", "masew", "vpop", "này anh ơi"],
+      "defaultAudioLanguage": "vi",
+      "thumbnails": {
+        "high": {
+          "url": "https://i.ytimg.com/vi/xyz789ghi012/hqdefault.jpg"
+        }
+      }
+    },
+    "statistics": {
+      "viewCount": "62000000",
+      "likeCount": "980000",
+      "commentCount": "28000"
+    },
+    "contentDetails": {
+      "duration": "PT3M55S"
+    }
+  },
+  {
+    "kind": "youtube#video",
+    "id": "edge_zero_stats",
+    "snippet": {
+      "title": "New Artist - First Upload",
+      "channelId": "UCNewArtistChannel",
+      "publishedAt": "2024-06-01T12:00:00Z",
+      "categoryId": "10",
+      "tags": [],
+      "defaultAudioLanguage": "vi",
+      "thumbnails": {
+        "high": {
+          "url": "https://i.ytimg.com/vi/edge_zero_stats/hqdefault.jpg"
+        }
+      }
+    },
+    "statistics": {
+      "viewCount": "0",
+      "likeCount": "0",
+      "commentCount": "0"
+    },
+    "contentDetails": {
+      "duration": "PT2M30S"
+    }
+  },
+  {
+    "kind": "youtube#video",
+    "id": "missing_stats_video",
+    "snippet": {
+      "title": "Video With Missing Statistics",
+      "channelId": "UCTestChannel",
+      "publishedAt": "2024-01-01T00:00:00Z",
+      "categoryId": "10",
+      "tags": ["test"],
+      "defaultAudioLanguage": null,
+      "thumbnails": {
+        "high": {
+          "url": "https://i.ytimg.com/vi/missing_stats_video/hqdefault.jpg"
+        }
+      }
+    },
+    "statistics": {},
+    "contentDetails": {
+      "duration": "PT5M00S"
+    }
+  }
+]

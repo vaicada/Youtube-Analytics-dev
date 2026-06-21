@@ -1,0 +1,62 @@
+[
+  {
+    "kind": "youtube#channel",
+    "id": "UCjr3yGpBMC0LaLiD5oJqjAQ",
+    "snippet": {
+      "title": "Sơn Tùng M-TP Official",
+      "country": "VN",
+      "description": "Kênh YouTube chính thức của Sơn Tùng M-TP",
+      "publishedAt": "2012-05-01T00:00:00Z"
+    },
+    "statistics": {
+      "subscriberCount": "6800000",
+      "viewCount": "3500000000",
+      "videoCount": "85"
+    }
+  },
+  {
+    "kind": "youtube#channel",
+    "id": "UCHieuThuHaiChannel",
+    "snippet": {
+      "title": "HIEUTHUHAI",
+      "country": "VN",
+      "description": "Rapper & Singer from Vietnam",
+      "publishedAt": "2018-09-15T00:00:00Z"
+    },
+    "statistics": {
+      "subscriberCount": "1200000",
+      "viewCount": "350000000",
+      "videoCount": "42"
+    }
+  },
+  {
+    "kind": "youtube#channel",
+    "id": "UCtlinhOfficial",
+    "snippet": {
+      "title": "tlinh",
+      "country": "VN",
+      "description": "Female rapper from Rap Việt",
+      "publishedAt": "2019-03-20T00:00:00Z"
+    },
+    "statistics": {
+      "subscriberCount": "890000",
+      "viewCount": "180000000",
+      "videoCount": "35"
+    }
+  },
+  {
+    "kind": "youtube#channel",
+    "id": "UCNewArtistChannel",
+    "snippet": {
+      "title": "New Artist Channel",
+      "country": "VN",
+      "description": "New channel",
+      "publishedAt": "2024-05-01T00:00:00Z"
+    },
+    "statistics": {
+      "subscriberCount": "100",
+      "viewCount": "500",
+      "videoCount": "1"
+    }
+  }
+]

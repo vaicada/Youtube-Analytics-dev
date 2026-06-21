@@ -1,0 +1,22 @@
+# Normalize line endings for all text files
+* text=auto eol=lf
+
+# Python
+*.py text eol=lf
+*.pyi text eol=lf
+
+# Config / data
+*.yaml text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.ini text eol=lf
+Makefile text eol=lf
+
+# Binary — never convert
+*.db binary
+*.png binary
+*.jpg binary
+*.pdf binary
+*.xlsx binary
