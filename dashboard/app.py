@@ -23,7 +23,7 @@ _ROOT = Path(__file__).resolve().parent.parent
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
-import streamlit as st
+import streamlit as st  # noqa: E402 — intentional: sys.path must be set first
 
 # ─── Page config (must be first Streamlit call) ──────────────────────────────
 st.set_page_config(
@@ -124,15 +124,13 @@ with st.sidebar:
 
 # ─── Home page content ────────────────────────────────────────────────────────
 st.title("🎵 YouTube Music Analytics")
-st.markdown(
-    """
+st.markdown("""
     **End-to-end analytics platform** for Vietnamese music on YouTube.
 
     Track trends, analyze sentiment, discover emerging artists, and export reports — all in one place.
 
     ---
-    """
-)
+    """)
 
 col1, col2, col3 = st.columns(3)
 with col1:

@@ -5,6 +5,7 @@ Usage:
     python main.py --mode snapshot
     python main.py --mode dashboard   (launches Streamlit)
 """
+
 from __future__ import annotations
 
 import argparse
@@ -136,23 +137,31 @@ def _run_crawl(config: dict, query: str | None, max_results: int) -> None:
 
     # ── Setup ──────────────────────────────────────────────────────────────────
     api_key = os.environ["YOUTUBE_API_KEY"]
-    db_url = os.environ.get("DATABASE_URL", config.get("database", {}).get("url", "sqlite:///data/music_analytics.db"))
+    db_url = os.environ.get(
+        "DATABASE_URL",
+        config.get("database", {}).get("url", "sqlite:///data/music_analytics.db"),
+    )
 
     crawl_cfg = config.get("crawl", {})
     keywords = [query] if query else crawl_cfg.get("keywords", ["V-pop 2024"])
     max_comments = crawl_cfg.get("max_comments_per_video", 100)
     allowed_langs = set(crawl_cfg.get("allowed_languages", []))
 
-    logger.info("Keywords: %s | max_results=%d | max_comments=%d", keywords, max_results, max_comments)
+    logger.info(
+        "Keywords: %s | max_results=%d | max_comments=%d",
+        keywords,
+        max_results,
+        max_comments,
+    )
 
     # ── DB & Repositories ──────────────────────────────────────────────────────
     db = DatabaseManager(url=db_url)
     db.create_tables()
 
-    video_repo    = VideoRepository(db.session_factory)
-    channel_repo  = ChannelRepository(db.session_factory)
-    comment_repo  = CommentRepository(db.session_factory)
-    job_repo      = CrawlJobRepository(db.session_factory)
+    video_repo = VideoRepository(db.session_factory)
+    channel_repo = ChannelRepository(db.session_factory)
+    comment_repo = CommentRepository(db.session_factory)
+    job_repo = CrawlJobRepository(db.session_factory)
     snapshot_repo = VideoSnapshotRepository(db.session_factory)
 
     # ── YouTube Client ─────────────────────────────────────────────────────────
@@ -170,12 +179,18 @@ def _run_crawl(config: dict, query: str | None, max_results: int) -> None:
         required_categories=frozenset({crawl_cfg.get("category_id", 10)}),
         allowed_languages=frozenset(allowed_langs),
     )
-    video_filter = VideoFilter(filter_cfg)
+    video_filter = VideoFilter(filter_cfg)  # noqa: F841  # available for future pre-filtering
 
     # ── Crawlers ───────────────────────────────────────────────────────────────
-    video_crawler   = VideoCrawler(client=client, video_repo=video_repo, job_repo=job_repo)
-    channel_crawler = ChannelCrawler(client=client, channel_repo=channel_repo, job_repo=job_repo)
-    comment_crawler = CommentCrawler(client=client, comment_repo=comment_repo, job_repo=job_repo)
+    video_crawler = VideoCrawler(
+        client=client, video_repo=video_repo, job_repo=job_repo
+    )
+    channel_crawler = ChannelCrawler(
+        client=client, channel_repo=channel_repo, job_repo=job_repo
+    )
+    comment_crawler = CommentCrawler(
+        client=client, comment_repo=comment_repo, job_repo=job_repo
+    )
 
     total_new_videos = 0
     all_channel_ids: set[str] = set()
@@ -188,7 +203,10 @@ def _run_crawl(config: dict, query: str | None, max_results: int) -> None:
     for kw in keywords:
         print(f"\n  🔍 Query: {kw!r}")
         result = video_crawler.crawl(query=kw, max_results=max_results)
-        print(f"     Found: {result.found} | New: {result.new} | Skipped: {result.skipped} | Units: {result.api_units_used}")
+        print(
+            f"     Found: {result.found} | New: {result.new} "
+            f"| Skipped: {result.skipped} | Units: {result.api_units_used}"
+        )
         total_new_videos += result.new
 
         # Collect channel_ids from newly crawled videos for enrichment
@@ -207,7 +225,10 @@ def _run_crawl(config: dict, query: str | None, max_results: int) -> None:
     print(f"{'='*60}")
     if all_channel_ids:
         ch_result = channel_crawler.crawl(channel_ids=list(all_channel_ids))
-        print(f"  Found: {ch_result.found} | New: {ch_result.new} | Units: {ch_result.api_units_used}")
+        print(
+            f"  Found: {ch_result.found} | New: {ch_result.new} "
+            f"| Units: {ch_result.api_units_used}"
+        )
     else:
         print("  No channels to crawl.")
 
@@ -215,37 +236,44 @@ def _run_crawl(config: dict, query: str | None, max_results: int) -> None:
     print(f"\n{'='*60}")
     print(f"  STEP 3 — Comment Crawl (top {max_comments} per video)")
     print(f"{'='*60}")
-    video_ids_for_comments = list(video_repo.get_existing_video_ids())[:50]  # cap at 50 to save quota
+    video_ids_for_comments = list(video_repo.get_existing_video_ids())[
+        :50
+    ]  # cap at 50 to save quota
     if video_ids_for_comments:
         cm_result = comment_crawler.crawl(
             video_ids=video_ids_for_comments,
             max_comments_per_video=max_comments,
         )
-        print(f"  Videos processed: {cm_result.videos_processed} | New comments: {cm_result.new} | Units: {cm_result.api_units_used}")
+        print(
+            f"  Videos processed: {cm_result.videos_processed} "
+            f"| New comments: {cm_result.new} | Units: {cm_result.api_units_used}"
+        )
     else:
         print("  No videos in DB yet for comment crawl.")
 
     # ── Step 4: Snapshot current metrics ──────────────────────────────────────
     print(f"\n{'='*60}")
-    print(f"  STEP 4 — Metric Snapshot")
+    print("  STEP 4 — Metric Snapshot")
     print(f"{'='*60}")
     snap_data = []
     for vid_id in video_repo.get_existing_video_ids():
         v = video_repo.get_video_by_id(vid_id)
         if v:
-            snap_data.append({
-                "video_id": v.video_id,
-                "view_count": v.view_count,
-                "like_count": v.like_count,
-                "comment_count": v.comment_count,
-            })
+            snap_data.append(
+                {
+                    "video_id": v.video_id,
+                    "view_count": v.view_count,
+                    "like_count": v.like_count,
+                    "comment_count": v.comment_count,
+                }
+            )
     snap_count = snapshot_repo.save_snapshots_bulk(snap_data)
     print(f"  Snapshots saved: {snap_count}")
 
     # ── Summary ────────────────────────────────────────────────────────────────
     quota_used = client.units_used
     print(f"\n{'='*60}")
-    print(f"  📈 CRAWL COMPLETE")
+    print("  📈 CRAWL COMPLETE")
     print(f"{'='*60}")
     print(f"  Videos in DB   : {video_repo.count()}")
     print(f"  Channels in DB : {channel_repo.count()}")
@@ -263,23 +291,28 @@ def _run_snapshot(config: dict) -> None:
     from src.database.repository import VideoRepository, VideoSnapshotRepository
 
     logger = logging.getLogger(__name__)
-    db_url = os.environ.get("DATABASE_URL", config.get("database", {}).get("url", "sqlite:///data/music_analytics.db"))
+    db_url = os.environ.get(
+        "DATABASE_URL",
+        config.get("database", {}).get("url", "sqlite:///data/music_analytics.db"),
+    )
 
     db = DatabaseManager(url=db_url)
     db.create_tables()
-    video_repo    = VideoRepository(db.session_factory)
+    video_repo = VideoRepository(db.session_factory)
     snapshot_repo = VideoSnapshotRepository(db.session_factory)
 
     snap_data = []
     for vid_id in video_repo.get_existing_video_ids():
         v = video_repo.get_video_by_id(vid_id)
         if v:
-            snap_data.append({
-                "video_id": v.video_id,
-                "view_count": v.view_count,
-                "like_count": v.like_count,
-                "comment_count": v.comment_count,
-            })
+            snap_data.append(
+                {
+                    "video_id": v.video_id,
+                    "view_count": v.view_count,
+                    "like_count": v.like_count,
+                    "comment_count": v.comment_count,
+                }
+            )
 
     count = snapshot_repo.save_snapshots_bulk(snap_data)
     logger.info("Snapshot complete: %d records saved", count)
@@ -289,6 +322,7 @@ def _run_snapshot(config: dict) -> None:
 def _run_dashboard() -> None:
     """Launch the Streamlit dashboard."""
     import subprocess  # noqa: S603
+
     subprocess.run(  # noqa: S603, S607
         ["streamlit", "run", "dashboard/app.py"],
         check=True,

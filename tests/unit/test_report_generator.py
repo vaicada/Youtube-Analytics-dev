@@ -15,7 +15,6 @@ import pytest
 
 from src.reporting.report_generator import ReportConfig, ReportGenerator
 
-
 # ---------------------------------------------------------------------------
 # Fixtures
 # ---------------------------------------------------------------------------
@@ -72,9 +71,24 @@ def sample_channels_df() -> pd.DataFrame:
 def sample_comments_df() -> pd.DataFrame:
     return pd.DataFrame(
         [
-            {"comment_id": "c1", "video_id": "v1", "text": "Great!", "sentiment_label": "positive"},
-            {"comment_id": "c2", "video_id": "v1", "text": "Bad!", "sentiment_label": "negative"},
-            {"comment_id": "c3", "video_id": "v2", "text": "OK", "sentiment_label": "neutral"},
+            {
+                "comment_id": "c1",
+                "video_id": "v1",
+                "text": "Great!",
+                "sentiment_label": "positive",
+            },
+            {
+                "comment_id": "c2",
+                "video_id": "v1",
+                "text": "Bad!",
+                "sentiment_label": "negative",
+            },
+            {
+                "comment_id": "c3",
+                "video_id": "v2",
+                "text": "OK",
+                "sentiment_label": "neutral",
+            },
         ]
     )
 
@@ -148,7 +162,9 @@ class TestExportExcel:
         mock_writer.return_value.__exit__ = MagicMock(return_value=False)
         # Mock openpyxl import so the early-import guard passes without installing it
         with patch.dict("sys.modules", {"openpyxl": MagicMock()}):
-            result = generator.export_excel(videos=sample_videos_df, filename="test_report")
+            result = generator.export_excel(
+                videos=sample_videos_df, filename="test_report"
+            )
         assert result.suffix == ".xlsx"
         assert result.name == "test_report.xlsx"
 
@@ -158,6 +174,7 @@ class TestExportExcel:
     ) -> None:
         # Remove openpyxl from sys.modules to simulate it not being installed
         import sys
+
         saved = sys.modules.pop("openpyxl", None)
         try:
             with patch.dict("sys.modules", {"openpyxl": None}):  # type: ignore[dict-item]
@@ -173,9 +190,11 @@ class TestExportExcel:
         sample_videos_df: pd.DataFrame,
         tmp_report_dir: Path,
     ) -> None:
-        with patch("src.reporting.report_generator.pd.ExcelWriter") as mock_ew, \
-             patch("pandas.DataFrame.to_excel"), \
-             patch.dict("sys.modules", {"openpyxl": MagicMock()}):
+        with (
+            patch("src.reporting.report_generator.pd.ExcelWriter") as mock_ew,
+            patch("pandas.DataFrame.to_excel"),
+            patch.dict("sys.modules", {"openpyxl": MagicMock()}),
+        ):
             mock_ew.return_value.__enter__ = MagicMock(return_value=MagicMock())
             mock_ew.return_value.__exit__ = MagicMock(return_value=False)
             result = generator.export_excel(videos=sample_videos_df, filename="test")
@@ -296,9 +315,13 @@ class TestExportExcelAllSheets:
         sample_channels_df: pd.DataFrame,
     ) -> None:
         mock_ew.return_value = self._mock_writer()
-        with patch("pandas.DataFrame.to_excel"), \
-             patch.dict("sys.modules", {"openpyxl": MagicMock()}):
-            result = generator.export_excel(channels=sample_channels_df, filename="ch_test")
+        with (
+            patch("pandas.DataFrame.to_excel"),
+            patch.dict("sys.modules", {"openpyxl": MagicMock()}),
+        ):
+            result = generator.export_excel(
+                channels=sample_channels_df, filename="ch_test"
+            )
         assert result.suffix == ".xlsx"
 
     @patch("src.reporting.report_generator.pd.ExcelWriter")
@@ -309,9 +332,13 @@ class TestExportExcelAllSheets:
         sample_comments_df: pd.DataFrame,
     ) -> None:
         mock_ew.return_value = self._mock_writer()
-        with patch("pandas.DataFrame.to_excel"), \
-             patch.dict("sys.modules", {"openpyxl": MagicMock()}):
-            result = generator.export_excel(comments=sample_comments_df, filename="cm_test")
+        with (
+            patch("pandas.DataFrame.to_excel"),
+            patch.dict("sys.modules", {"openpyxl": MagicMock()}),
+        ):
+            result = generator.export_excel(
+                comments=sample_comments_df, filename="cm_test"
+            )
         assert result.suffix == ".xlsx"
 
     @patch("src.reporting.report_generator.pd.ExcelWriter")
@@ -324,9 +351,13 @@ class TestExportExcelAllSheets:
             [{"snapshot_id": 1, "video_id": "v1", "view_count": 1000}]
         )
         mock_ew.return_value = self._mock_writer()
-        with patch("pandas.DataFrame.to_excel"), \
-             patch.dict("sys.modules", {"openpyxl": MagicMock()}):
-            result = generator.export_excel(snapshots=snapshots_df, filename="snap_test")
+        with (
+            patch("pandas.DataFrame.to_excel"),
+            patch.dict("sys.modules", {"openpyxl": MagicMock()}),
+        ):
+            result = generator.export_excel(
+                snapshots=snapshots_df, filename="snap_test"
+            )
         assert result.suffix == ".xlsx"
 
     @patch("src.reporting.report_generator.pd.ExcelWriter")
@@ -342,8 +373,10 @@ class TestExportExcelAllSheets:
             [{"snapshot_id": 1, "video_id": "v1", "view_count": 1000}]
         )
         mock_ew.return_value = self._mock_writer()
-        with patch("pandas.DataFrame.to_excel"), \
-             patch.dict("sys.modules", {"openpyxl": MagicMock()}):
+        with (
+            patch("pandas.DataFrame.to_excel"),
+            patch.dict("sys.modules", {"openpyxl": MagicMock()}),
+        ):
             result = generator.export_excel(
                 videos=sample_videos_df,
                 channels=sample_channels_df,
@@ -482,9 +515,7 @@ class TestBuildSummaryDfExtra:
         metrics = df["Metric"].tolist()
         assert "Avg Virality Score" in metrics
 
-    def test_includes_total_subscribers(
-        self, sample_channels_df: pd.DataFrame
-    ) -> None:
+    def test_includes_total_subscribers(self, sample_channels_df: pd.DataFrame) -> None:
         df = ReportGenerator._build_summary_df(None, sample_channels_df, None)
         metrics = df["Metric"].tolist()
         assert "Total Subscribers" in metrics

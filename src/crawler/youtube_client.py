@@ -127,9 +127,13 @@ class YouTubeClient:
             batch_str = ",".join(batch)
 
             def _fetch_videos(b: str = batch_str) -> dict[str, Any]:
-                return self._service.videos().list(  # type: ignore[no-any-return]
-                    part="snippet,statistics,contentDetails", id=b
-                ).execute()
+                return (  # type: ignore[no-any-return]
+                    self._service.videos()
+                    .list(
+                        part="snippet,statistics,contentDetails", id=b
+                    )
+                    .execute()
+                )
 
             response = self._execute_with_retry(_fetch_videos)
             results.extend(response.get("items", []))
@@ -212,9 +216,13 @@ class YouTubeClient:
             batch_str = ",".join(batch)
 
             def _fetch_channels(b: str = batch_str) -> dict[str, Any]:
-                return self._service.channels().list(  # type: ignore[no-any-return]
-                    part="snippet,statistics", id=b
-                ).execute()
+                return (  # type: ignore[no-any-return]
+                    self._service.channels()
+                    .list(
+                        part="snippet,statistics", id=b
+                    )
+                    .execute()
+                )
 
             response = self._execute_with_retry(_fetch_channels)
             results.extend(response.get("items", []))
@@ -239,12 +247,14 @@ class YouTubeClient:
         """
         self._check_quota(cost=_COMMENT_THREADS_UNIT_COST)
         response = self._execute_with_retry(
-            lambda: self._service.commentThreads().list(  # type: ignore[no-any-return]
+            lambda: self._service.commentThreads()
+            .list(  # type: ignore[no-any-return]
                 part="snippet",
                 videoId=video_id,
                 maxResults=min(max_results, 100),
                 order="relevance",
-            ).execute()
+            )
+            .execute()
         )
         self._units_used += _COMMENT_THREADS_UNIT_COST
         return list(response.get("items", []))

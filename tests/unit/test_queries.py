@@ -119,14 +119,17 @@ class TestQueryConstants:
     def test_no_f_string_injection_risk(self) -> None:
         """Ensure no query constants use Python f-string formatting (security check)."""
         all_query_names = [
-            name for name in dir(queries)
+            name
+            for name in dir(queries)
             if name.isupper() and isinstance(getattr(queries, name), str)
         ]
         for name in all_query_names:
             value = getattr(queries, name)
             # f-strings would have already been evaluated; this checks for
             # leftover format markers that could indicate dynamic construction
-            assert "{" not in value or "{{" in value or ":," in value or \
-                   value.count("{") == value.count("}"), (
-                       f"{name} might have unresolved format markers"
-                   )
+            assert (
+                "{" not in value
+                or "{{" in value
+                or ":," in value
+                or value.count("{") == value.count("}")
+            ), f"{name} might have unresolved format markers"

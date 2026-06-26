@@ -3,14 +3,16 @@
 Reads DATABASE_URL from environment (via .env) with fallback to alembic.ini.
 Uses SQLAlchemy models' metadata for autogenerate support.
 """
+
 from __future__ import annotations
 
 import os
 from logging.config import fileConfig
 
-from alembic import context
 from dotenv import load_dotenv
 from sqlalchemy import engine_from_config, pool
+
+from alembic import context
 
 # Load .env so DATABASE_URL is available
 load_dotenv()

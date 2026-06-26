@@ -93,31 +93,84 @@ class SentimentResult:
 
 _POSITIVE_EN = frozenset(
     [
-        "amazing", "awesome", "beautiful", "best", "brilliant", "cool",
-        "excellent", "fantastic", "good", "great", "incredible", "love",
-        "lovely", "magnificent", "nice", "outstanding", "perfect", "superb",
-        "wonderful", "wow",
+        "amazing",
+        "awesome",
+        "beautiful",
+        "best",
+        "brilliant",
+        "cool",
+        "excellent",
+        "fantastic",
+        "good",
+        "great",
+        "incredible",
+        "love",
+        "lovely",
+        "magnificent",
+        "nice",
+        "outstanding",
+        "perfect",
+        "superb",
+        "wonderful",
+        "wow",
     ]
 )
 _NEGATIVE_EN = frozenset(
     [
-        "awful", "bad", "boring", "disappointing", "dislike", "dull",
-        "hate", "horrible", "mediocre", "poor", "rubbish", "sad",
-        "terrible", "ugly", "waste", "worst",
+        "awful",
+        "bad",
+        "boring",
+        "disappointing",
+        "dislike",
+        "dull",
+        "hate",
+        "horrible",
+        "mediocre",
+        "poor",
+        "rubbish",
+        "sad",
+        "terrible",
+        "ugly",
+        "waste",
+        "worst",
     ]
 )
 
 _POSITIVE_VI = frozenset(
     [
-        "hay", "tuyệt", "tuyệt vời", "đỉnh", "xuất sắc", "yêu", "thích",
-        "tốt", "đẹp", "hoàn hảo", "amazing", "cảm xúc", "nghe mãi",
-        "nghe hoài", "chill", "chất", "xúc động",
+        "hay",
+        "tuyệt",
+        "tuyệt vời",
+        "đỉnh",
+        "xuất sắc",
+        "yêu",
+        "thích",
+        "tốt",
+        "đẹp",
+        "hoàn hảo",
+        "amazing",
+        "cảm xúc",
+        "nghe mãi",
+        "nghe hoài",
+        "chill",
+        "chất",
+        "xúc động",
     ]
 )
 _NEGATIVE_VI = frozenset(
     [
-        "tệ", "dở", "chán", "buồn", "thất vọng", "kém", "nhạt",
-        "không hay", "dở ẹc", "xấu", "tệ hại", "boring",
+        "tệ",
+        "dở",
+        "chán",
+        "buồn",
+        "thất vọng",
+        "kém",
+        "nhạt",
+        "không hay",
+        "dở ẹc",
+        "xấu",
+        "tệ hại",
+        "boring",
     ]
 )
 
@@ -274,7 +327,9 @@ class SentimentAnalyzer:
     # ------------------------------------------------------------------
 
     @staticmethod
-    def _parse_underthesea_result(text: str, raw: Any) -> SentimentResult:  # noqa: ANN401
+    def _parse_underthesea_result(
+        text: str, raw: Any  # noqa: ANN401
+    ) -> SentimentResult:
         """Convert underthesea output to SentimentResult."""
         raw_str = str(raw).lower() if raw else ""
         if "positive" in raw_str:

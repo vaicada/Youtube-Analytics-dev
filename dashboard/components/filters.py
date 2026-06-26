@@ -54,7 +54,9 @@ def top_n_slider(
     Returns:
         Selected integer value.
     """
-    return st.sidebar.slider(label, min_value=min_value, max_value=max_value, value=default, key=key)
+    return st.sidebar.slider(
+        label, min_value=min_value, max_value=max_value, value=default, key=key
+    )
 
 
 def channel_multiselect(

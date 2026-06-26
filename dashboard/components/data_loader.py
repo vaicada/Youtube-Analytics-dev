@@ -15,7 +15,7 @@ if str(_ROOT) not in sys.path:
 
 import pandas as pd
 import streamlit as st
-from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine
 
 _DB_PATH = _ROOT / "data" / "music_analytics.db"
 

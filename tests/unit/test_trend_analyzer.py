@@ -15,7 +15,6 @@ from src.analysis.trend_analyzer import (
     top_trending,
 )
 
-
 # ---------------------------------------------------------------------------
 # Fixtures
 # ---------------------------------------------------------------------------
@@ -79,11 +78,27 @@ def channel_snapshots() -> list[dict]:
     """Subscriber snapshots for two channels."""
     return [
         # ch_001 grew a lot (emerging)
-        {"channel_id": "ch_001", "subscriber_count": 100_000, "snapshot_at": "2024-01-01T00:00:00+00:00"},
-        {"channel_id": "ch_001", "subscriber_count": 200_000, "snapshot_at": "2024-01-08T00:00:00+00:00"},
+        {
+            "channel_id": "ch_001",
+            "subscriber_count": 100_000,
+            "snapshot_at": "2024-01-01T00:00:00+00:00",
+        },
+        {
+            "channel_id": "ch_001",
+            "subscriber_count": 200_000,
+            "snapshot_at": "2024-01-08T00:00:00+00:00",
+        },
         # ch_002 barely grew
-        {"channel_id": "ch_002", "subscriber_count": 500_000, "snapshot_at": "2024-01-01T00:00:00+00:00"},
-        {"channel_id": "ch_002", "subscriber_count": 505_000, "snapshot_at": "2024-01-08T00:00:00+00:00"},
+        {
+            "channel_id": "ch_002",
+            "subscriber_count": 500_000,
+            "snapshot_at": "2024-01-01T00:00:00+00:00",
+        },
+        {
+            "channel_id": "ch_002",
+            "subscriber_count": 505_000,
+            "snapshot_at": "2024-01-08T00:00:00+00:00",
+        },
     ]
 
 
@@ -102,16 +117,32 @@ class TestComputeViewVelocity:
         assert compute_view_velocity([], video_id="vid_001") == 0.0
 
     def test_returns_zero_for_single_snapshot(self) -> None:
-        snaps = [{"video_id": "vid_001", "view_count": 5000, "snapshot_at": "2024-01-01T00:00:00+00:00"}]
+        snaps = [
+            {
+                "video_id": "vid_001",
+                "view_count": 5000,
+                "snapshot_at": "2024-01-01T00:00:00+00:00",
+            }
+        ]
         assert compute_view_velocity(snaps, video_id="vid_001") == 0.0
 
-    def test_returns_zero_for_unknown_video_id(self, sample_snapshots: list[dict]) -> None:
+    def test_returns_zero_for_unknown_video_id(
+        self, sample_snapshots: list[dict]
+    ) -> None:
         assert compute_view_velocity(sample_snapshots, video_id="UNKNOWN") == 0.0
 
     def test_handles_decreasing_views(self) -> None:
         snaps = [
-            {"video_id": "v1", "view_count": 10_000, "snapshot_at": "2024-01-01T00:00:00+00:00"},
-            {"video_id": "v1", "view_count": 9_000, "snapshot_at": "2024-01-02T00:00:00+00:00"},
+            {
+                "video_id": "v1",
+                "view_count": 10_000,
+                "snapshot_at": "2024-01-01T00:00:00+00:00",
+            },
+            {
+                "video_id": "v1",
+                "view_count": 9_000,
+                "snapshot_at": "2024-01-02T00:00:00+00:00",
+            },
         ]
         # Decreasing shouldn't happen in reality but velocity can be negative
         velocity = compute_view_velocity(snaps, video_id="v1")
@@ -136,7 +167,9 @@ class TestTopTrending:
     def test_empty_input_returns_empty(self) -> None:
         assert top_trending([], top_n=5) == []
 
-    def test_result_is_sorted_descending_by_virality(self, sample_videos: list[dict]) -> None:
+    def test_result_is_sorted_descending_by_virality(
+        self, sample_videos: list[dict]
+    ) -> None:
         result = top_trending(sample_videos, top_n=3)
         scores = [v["virality_score"] for v in result]
         assert scores == sorted(scores, reverse=True)
@@ -153,7 +186,9 @@ class TestTopTrending:
 
 
 class TestDetectEmergingArtists:
-    def test_returns_artists_sorted_by_growth(self, channel_snapshots: list[dict]) -> None:
+    def test_returns_artists_sorted_by_growth(
+        self, channel_snapshots: list[dict]
+    ) -> None:
         result = detect_emerging_artists(channel_snapshots, top_n=2)
         assert len(result) == 2
         # ch_001 grew 100% while ch_002 grew ~1%
@@ -162,13 +197,21 @@ class TestDetectEmergingArtists:
     def test_empty_snapshots_returns_empty(self) -> None:
         assert detect_emerging_artists([], top_n=5) == []
 
-    def test_growth_rate_is_present_in_result(self, channel_snapshots: list[dict]) -> None:
+    def test_growth_rate_is_present_in_result(
+        self, channel_snapshots: list[dict]
+    ) -> None:
         result = detect_emerging_artists(channel_snapshots)
         for item in result:
             assert "growth_rate_pct" in item
 
     def test_channel_with_one_snapshot_excluded(self) -> None:
-        snaps = [{"channel_id": "ch_x", "subscriber_count": 1000, "snapshot_at": "2024-01-01T00:00:00+00:00"}]
+        snaps = [
+            {
+                "channel_id": "ch_x",
+                "subscriber_count": 1000,
+                "snapshot_at": "2024-01-01T00:00:00+00:00",
+            }
+        ]
         result = detect_emerging_artists(snaps)
         assert result == []
 

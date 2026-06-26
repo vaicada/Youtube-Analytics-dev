@@ -1,4 +1,5 @@
 """Quick DB inspector — prints overview of the music_analytics.db."""
+
 import sqlite3
 
 con = sqlite3.connect("data/music_analytics.db")
@@ -28,7 +29,9 @@ for i, r in enumerate(rows, 1):
     title = r["title"][:45] + ".." if len(r["title"]) > 47 else r["title"]
     ch = (r["channel_title"] or "")[:28]
     print(f"  {i:>2}. {title}")
-    print(f"      {ch:<30}  Views: {r['view_count']:>12,}  Likes: {r['like_count']:>9,}")
+    print(
+        f"      {ch:<30}  Views: {r['view_count']:>12,}  Likes: {r['like_count']:>9,}"
+    )
 
 # ── Top 10 channels by subs ───────────────────────────────────────────────────
 hr("TOP 10 CHANNELS BY SUBSCRIBER COUNT")
@@ -87,8 +90,10 @@ rows = con.execute("""
 """).fetchall()
 for r in rows:
     ts = r["started_at"][:19]
-    print(f"  [{ts}] {r['job_type']:<16} {r['status']:<10} "
-          f"fetched={r['items_fetched']:>4}  new={r['items_new']:>4}  units={r['api_units_used']:>3}")
+    print(
+        f"  [{ts}] {r['job_type']:<16} {r['status']:<10} "
+        f"fetched={r['items_fetched']:>4}  new={r['items_new']:>4}  units={r['api_units_used']:>3}"
+    )
 
 print("\n")
 con.close()

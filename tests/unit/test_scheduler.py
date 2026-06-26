@@ -13,7 +13,6 @@ import pytest
 
 from src.reporting.scheduler import CrawlScheduler, SchedulerConfig
 
-
 # ---------------------------------------------------------------------------
 # Fixtures
 # ---------------------------------------------------------------------------
@@ -134,16 +133,22 @@ class TestCrawlSchedulerInit:
 class TestCrawlSchedulerStart:
     def test_start_sets_is_running(self, scheduler: CrawlScheduler) -> None:
         mock_bg = MagicMock()
-        with patch(
-            "src.reporting.scheduler.BackgroundScheduler",
-            return_value=mock_bg,
-            create=True,
-        ), patch.dict(
-            "sys.modules",
-            {"apscheduler": MagicMock(), "apscheduler.schedulers": MagicMock(),
-             "apscheduler.schedulers.background": MagicMock(
-                 BackgroundScheduler=MagicMock(return_value=mock_bg)
-             )},
+        with (
+            patch(
+                "src.reporting.scheduler.BackgroundScheduler",
+                return_value=mock_bg,
+                create=True,
+            ),
+            patch.dict(
+                "sys.modules",
+                {
+                    "apscheduler": MagicMock(),
+                    "apscheduler.schedulers": MagicMock(),
+                    "apscheduler.schedulers.background": MagicMock(
+                        BackgroundScheduler=MagicMock(return_value=mock_bg)
+                    ),
+                },
+            ),
         ):
             scheduler.start()
 
@@ -245,9 +250,7 @@ class TestRunCrawlNow:
         # One result per query (2 queries in fixture config)
         assert len(results) == 2
 
-    def test_result_contains_query_and_counts(
-        self, scheduler: CrawlScheduler
-    ) -> None:
+    def test_result_contains_query_and_counts(self, scheduler: CrawlScheduler) -> None:
         results = scheduler.run_crawl_now()
         first = results[0]
         assert "query" in first
@@ -306,7 +309,9 @@ class TestRunSnapshotNow:
         mock_video_repo.get_video_by_id.return_value = None
         count = scheduler.run_snapshot_now()
         # save_snapshots_bulk called with empty list → returns whatever mock returns
-        called_snapshots: list[Any] = mock_snapshot_repo.save_snapshots_bulk.call_args[0][0]
+        called_snapshots: list[Any] = mock_snapshot_repo.save_snapshots_bulk.call_args[
+            0
+        ][0]
         assert called_snapshots == []
 
     def test_snapshot_returns_zero_when_no_videos(

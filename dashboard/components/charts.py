@@ -6,24 +6,23 @@ No Streamlit calls inside — keeps charts testable and reusable.
 
 from __future__ import annotations
 
+import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
-from plotly.subplots import make_subplots
-import pandas as pd
 
 # ─── Colour palette ──────────────────────────────────────────────────────────
 _PALETTE = {
-    "primary":  "#636EFA",
+    "primary": "#636EFA",
     "positive": "#00CC96",
     "negative": "#EF553B",
-    "neutral":  "#FFA15A",
-    "gold":     "#FFD700",
-    "purple":   "#AB63FA",
+    "neutral": "#FFA15A",
+    "gold": "#FFD700",
+    "purple": "#AB63FA",
 }
-_GRADIENT_HOT     = "Hot"
+_GRADIENT_HOT = "Hot"
 _GRADIENT_VIRIDIS = "Viridis"
-_GRADIENT_GREENS  = "Greens"
-_GRADIENT_RDBU    = "RdBu_r"
+_GRADIENT_GREENS = "Greens"
+_GRADIENT_RDBU = "RdBu_r"
 
 
 # ─── Overview charts ─────────────────────────────────────────────────────────
@@ -38,10 +37,10 @@ def kpi_cards(
     """Indicator (KPI card) figure with four metrics."""
     fig = go.Figure()
     kpis = [
-        ("📹 Videos",    total_videos,     ""),
-        ("📺 Channels",  total_channels,   ""),
-        ("💬 Comments",  total_comments,   ""),
-        ("⚡ API Units", api_units_today,  " / 10k"),
+        ("📹 Videos", total_videos, ""),
+        ("📺 Channels", total_channels, ""),
+        ("💬 Comments", total_comments, ""),
+        ("⚡ API Units", api_units_today, " / 10k"),
     ]
     for i, (label, value, suffix) in enumerate(kpis):
         fig.add_trace(
@@ -64,11 +63,10 @@ def kpi_cards(
 
 def view_count_histogram(df: pd.DataFrame) -> go.Figure:
     """Log-scale histogram of view counts."""
-    import numpy as np
 
     fig = px.histogram(
         df,
-        x=df["view_count"].clip(lower=1).apply(lambda v: round(float(v ** 0.3), 3)),
+        x=df["view_count"].clip(lower=1).apply(lambda v: round(float(v**0.3), 3)),
         nbins=40,
         title="View Count Distribution (cube-root scale)",
         labels={"x": "Views^0.3", "y": "Count"},
@@ -105,7 +103,6 @@ def top_trending_bar(df: pd.DataFrame, top_n: int = 15) -> go.Figure:
 
 def virality_scatter(df: pd.DataFrame) -> go.Figure:
     """Scatter: log(views) vs virality score, coloured by days_old."""
-    import numpy as np
 
     fig = px.scatter(
         df,
@@ -122,7 +119,9 @@ def virality_scatter(df: pd.DataFrame) -> go.Figure:
     return fig
 
 
-def view_growth_timeline(df_snaps: pd.DataFrame, video_ids: list[str], titles: dict[str, str]) -> go.Figure:
+def view_growth_timeline(
+    df_snaps: pd.DataFrame, video_ids: list[str], titles: dict[str, str]
+) -> go.Figure:
     """Multi-line chart: view count over time for given video_ids."""
     fig = go.Figure()
     for vid in video_ids:
@@ -130,12 +129,14 @@ def view_growth_timeline(df_snaps: pd.DataFrame, video_ids: list[str], titles: d
         if snap.empty:
             continue
         label = titles.get(vid, vid)[:40]
-        fig.add_trace(go.Scatter(
-            x=snap["snapshot_at"],
-            y=snap["view_count"],
-            mode="lines+markers",
-            name=label,
-        ))
+        fig.add_trace(
+            go.Scatter(
+                x=snap["snapshot_at"],
+                y=snap["view_count"],
+                mode="lines+markers",
+                name=label,
+            )
+        )
     fig.update_layout(
         title="📈 View Count Over Time",
         xaxis_title="Date",
@@ -149,7 +150,9 @@ def view_growth_timeline(df_snaps: pd.DataFrame, video_ids: list[str], titles: d
 # ─── Artist charts ────────────────────────────────────────────────────────────
 
 
-def artist_ranking_bar(df: pd.DataFrame, metric: str = "subscriber_count", top_n: int = 15) -> go.Figure:
+def artist_ranking_bar(
+    df: pd.DataFrame, metric: str = "subscriber_count", top_n: int = 15
+) -> go.Figure:
     """Horizontal bar — top N channels by chosen metric."""
     label_map = {
         "subscriber_count": "Subscribers",
@@ -202,7 +205,7 @@ def sentiment_donut(df: pd.DataFrame) -> go.Figure:
     color_map = {
         "positive": _PALETTE["positive"],
         "negative": _PALETTE["negative"],
-        "neutral":  _PALETTE["neutral"],
+        "neutral": _PALETTE["neutral"],
     }
     fig = px.pie(
         counts,
@@ -234,7 +237,7 @@ def sentiment_trend_line(df: pd.DataFrame) -> go.Figure:
         color_discrete_map={
             "positive": _PALETTE["positive"],
             "negative": _PALETTE["negative"],
-            "neutral":  _PALETTE["neutral"],
+            "neutral": _PALETTE["neutral"],
         },
         markers=True,
     )

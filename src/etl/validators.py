@@ -33,7 +33,9 @@ logger = logging.getLogger(__name__)
 _MISSING_COUNT = 0
 
 
-def _require(data: dict[str, Any], field: str, context: str = "") -> Any:  # noqa: ANN401
+def _require(
+    data: dict[str, Any], field: str, context: str = ""
+) -> Any:  # noqa: ANN401
     """Extract a required field; raise DataValidationError if absent or empty."""
     value = data.get(field)
     if value is None or value == "":
@@ -48,7 +50,11 @@ def _require(data: dict[str, Any], field: str, context: str = "") -> Any:  # noq
     return value
 
 
-def _coerce_int(value: Any, field: str, default: int = _MISSING_COUNT) -> int:  # noqa: ANN401
+def _coerce_int(
+    value: Any,  # noqa: ANN401
+    field: str,
+    default: int = _MISSING_COUNT,
+) -> int:
     """Coerce a value to int, returning default if absent or non-numeric."""
     if value is None or value == "":
         return default

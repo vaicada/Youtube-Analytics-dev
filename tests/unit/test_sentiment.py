@@ -18,7 +18,6 @@ from src.analysis.sentiment_analyzer import (
     detect_language,
 )
 
-
 # ---------------------------------------------------------------------------
 # SentimentLabel enum
 # ---------------------------------------------------------------------------
@@ -224,17 +223,23 @@ class TestEnglishBackend:
 class TestKeywordFallback:
     def test_positive_keywords_detected(self) -> None:
         analyzer = SentimentAnalyzer()
-        result = analyzer._keyword_fallback("great amazing wonderful beautiful", language="en")
+        result = analyzer._keyword_fallback(
+            "great amazing wonderful beautiful", language="en"
+        )
         assert result.label == SentimentLabel.POSITIVE
 
     def test_negative_keywords_detected(self) -> None:
         analyzer = SentimentAnalyzer()
-        result = analyzer._keyword_fallback("terrible awful horrible bad", language="en")
+        result = analyzer._keyword_fallback(
+            "terrible awful horrible bad", language="en"
+        )
         assert result.label == SentimentLabel.NEGATIVE
 
     def test_neutral_when_no_clear_signal(self) -> None:
         analyzer = SentimentAnalyzer()
-        result = analyzer._keyword_fallback("the video has some notes in it", language="en")
+        result = analyzer._keyword_fallback(
+            "the video has some notes in it", language="en"
+        )
         assert result.label == SentimentLabel.NEUTRAL
 
     def test_vietnamese_positive_keywords(self) -> None:

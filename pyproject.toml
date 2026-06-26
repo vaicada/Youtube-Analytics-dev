@@ -55,18 +55,18 @@ include = ["src*"]
 
 # ─── Black ────────────────────────────────────────────────────────────────────
 [tool.black]
-line-length = 88
+line-length = 99
 target-version = ["py311"]
 skip-string-normalization = false
 
 # ─── isort ────────────────────────────────────────────────────────────────────
 [tool.isort]
 profile = "black"
-line_length = 88
+line_length = 99
 
 # ─── Ruff ─────────────────────────────────────────────────────────────────────
 [tool.ruff]
-line-length = 88
+line-length = 99
 target-version = "py311"
 
 [tool.ruff.lint]
@@ -76,7 +76,10 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["ANN"]   # No type annotations required in tests
+"tests/*" = ["ANN", "B017", "SIM117", "F841", "E501"]  # Relax rules for test files
+"dashboard/*" = ["ANN", "E501", "E402", "N999"]  # Dashboard: no annotation, allow long lines, late imports, Streamlit page naming
+"scripts/*" = ["ANN", "E501"]   # Scripts: no annotation required, allow long lines
+"notebooks/*" = ["ANN", "E501", "E402", "F841", "I001", "B"]  # Notebooks: exploratory code
 
 # ─── Mypy ─────────────────────────────────────────────────────────────────────
 [tool.mypy]

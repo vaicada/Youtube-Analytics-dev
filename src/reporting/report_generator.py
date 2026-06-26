@@ -101,9 +101,7 @@ class ReportGenerator:
 
             # Data sheets
             if videos is not None and not videos.empty:
-                videos.head(limit).to_excel(
-                    writer, sheet_name="Videos", index=False
-                )
+                videos.head(limit).to_excel(writer, sheet_name="Videos", index=False)
             if channels is not None and not channels.empty:
                 channels.head(limit).to_excel(
                     writer, sheet_name="Channels", index=False
@@ -177,8 +175,7 @@ class ReportGenerator:
         story.append(Paragraph("Summary Statistics", styles["Heading2"]))
         story.append(Spacer(1, 0.3 * cm))
         summary_data = [["Metric", "Value"]] + [
-            [str(k).replace("_", " ").title(), str(v)]
-            for k, v in summary.items()
+            [str(k).replace("_", " ").title(), str(v)] for k, v in summary.items()
         ]
         tbl = Table(summary_data, colWidths=[8 * cm, 6 * cm])
         tbl.setStyle(
@@ -188,8 +185,12 @@ class ReportGenerator:
                     ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
                     ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
                     ("ALIGN", (0, 0), (-1, -1), "LEFT"),
-                    ("ROWBACKGROUNDS", (0, 1), (-1, -1),  # noqa: E501
-                     [colors.white, colors.HexColor("#F0F4FF")]),
+                    (
+                        "ROWBACKGROUNDS",
+                        (0, 1),
+                        (-1, -1),  # noqa: E501
+                        [colors.white, colors.HexColor("#F0F4FF")],
+                    ),
                     ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#CCCCCC")),
                     ("FONTSIZE", (0, 0), (-1, -1), 10),
                     ("TOPPADDING", (0, 0), (-1, -1), 4),
@@ -222,8 +223,12 @@ class ReportGenerator:
                         ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
                         ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
                         ("ALIGN", (2, 1), (-1, -1), "RIGHT"),
-                        ("ROWBACKGROUNDS", (0, 1), (-1, -1),  # noqa: E501
-                         [colors.white, colors.HexColor("#FFF5F0")]),
+                        (
+                            "ROWBACKGROUNDS",
+                            (0, 1),
+                            (-1, -1),  # noqa: E501
+                            [colors.white, colors.HexColor("#FFF5F0")],
+                        ),
                         ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#CCCCCC")),
                         ("FONTSIZE", (0, 0), (-1, -1), 9),
                         ("TOPPADDING", (0, 0), (-1, -1), 3),
@@ -266,25 +271,33 @@ class ReportGenerator:
             rows.append({"Metric": "Total Videos", "Value": len(videos)})
             if "view_count" in videos.columns:
                 rows.append(
-                    {"Metric": "Total Views",
-                     "Value": f"{videos['view_count'].sum():,}"}
+                    {
+                        "Metric": "Total Views",
+                        "Value": f"{videos['view_count'].sum():,}",
+                    }
                 )
                 rows.append(
-                    {"Metric": "Avg Views per Video",
-                     "Value": f"{videos['view_count'].mean():,.0f}"}
+                    {
+                        "Metric": "Avg Views per Video",
+                        "Value": f"{videos['view_count'].mean():,.0f}",
+                    }
                 )
             if "virality_score" in videos.columns:
                 rows.append(
-                    {"Metric": "Avg Virality Score",
-                     "Value": f"{videos['virality_score'].mean():.2f}"}
+                    {
+                        "Metric": "Avg Virality Score",
+                        "Value": f"{videos['virality_score'].mean():.2f}",
+                    }
                 )
 
         if channels is not None:
             rows.append({"Metric": "Total Channels", "Value": len(channels)})
             if "subscriber_count" in channels.columns:
                 rows.append(
-                    {"Metric": "Total Subscribers",
-                     "Value": f"{channels['subscriber_count'].sum():,}"}
+                    {
+                        "Metric": "Total Subscribers",
+                        "Value": f"{channels['subscriber_count'].sum():,}",
+                    }
                 )
 
         if comments is not None:
@@ -293,8 +306,7 @@ class ReportGenerator:
                 pos = (comments["sentiment_label"] == "positive").sum()
                 pct = pos / len(comments) * 100
                 rows.append(
-                    {"Metric": "Positive Comments",
-                     "Value": f"{pos} ({pct:.1f})"}
+                    {"Metric": "Positive Comments", "Value": f"{pos} ({pct:.1f})"}
                 )
 
         return pd.DataFrame(rows)

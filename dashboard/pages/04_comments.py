@@ -25,8 +25,8 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from dashboard.components.data_loader import db_exists, load_comments, load_videos
 from dashboard.components.charts import sentiment_donut, sentiment_trend_line
+from dashboard.components.data_loader import db_exists, load_comments, load_videos
 from dashboard.components.filters import (
     apply_date_filter,
     date_range_filter,
@@ -34,8 +34,11 @@ from dashboard.components.filters import (
 )
 
 # ─── Page config ─────────────────────────────────────────────────────────────
-st.set_page_config(page_title="Comments · Music Analytics", page_icon="💬", layout="wide")
-st.markdown("""
+st.set_page_config(
+    page_title="Comments · Music Analytics", page_icon="💬", layout="wide"
+)
+st.markdown(
+    """
 <style>
 .stApp { background: #0a0a1a; color: #e0e0e0; }
 h1, h2, h3 { color: #00CC96 !important; }
@@ -45,7 +48,9 @@ h1, h2, h3 { color: #00CC96 !important; }
 }
 [data-testid="stMetricValue"] { color: #00CC96 !important; font-size: 1.8rem !important; }
 </style>
-""", unsafe_allow_html=True)
+""",
+    unsafe_allow_html=True,
+)
 
 st.title("💬 Comments & Sentiment")
 st.caption("Fan đang nói gì? Cảm xúc tổng quan ra sao?")
@@ -57,11 +62,11 @@ if not db_exists():
 
 # ─── Sidebar filters ─────────────────────────────────────────────────────────
 start_date, end_date = date_range_filter(key="comment_dates", default_days=90)
-selected_sentiments  = sentiment_filter(key="comment_sentiment")
+selected_sentiments = sentiment_filter(key="comment_sentiment")
 
 # ─── Load data ────────────────────────────────────────────────────────────────
 df_comments = load_comments()
-df_videos   = load_videos()
+df_videos = load_videos()
 
 if df_comments.empty:
     st.info("No comment data. Run `make crawl` to collect comments.")
@@ -69,9 +74,11 @@ if df_comments.empty:
 
 # Fill missing sentiment with 'unknown'
 if "sentiment_label" not in df_comments.columns:
-    st.info("Sentiment data not available. Run `notebooks/02_sentiment_model.ipynb` first.")
+    st.info(
+        "Sentiment data not available. Run `notebooks/02_sentiment_model.ipynb` first."
+    )
     df_comments["sentiment_label"] = "neutral"
-    df_comments["sentiment_score"]  = 0.5
+    df_comments["sentiment_score"] = 0.5
 
 df_comments["sentiment_label"] = df_comments["sentiment_label"].fillna("neutral")
 
@@ -83,16 +90,26 @@ if selected_sentiments:
 # ─── KPIs ────────────────────────────────────────────────────────────────────
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("💬 Comments in Range", f"{len(df_filtered):,}")
-pos_pct = (df_filtered["sentiment_label"] == "positive").mean() * 100 if not df_filtered.empty else 0
-neg_pct = (df_filtered["sentiment_label"] == "negative").mean() * 100 if not df_filtered.empty else 0
-c2.metric("✅ Positive",  f"{pos_pct:.1f}%")
-c3.metric("❌ Negative",  f"{neg_pct:.1f}%")
-c4.metric("⚪ Neutral",   f"{100 - pos_pct - neg_pct:.1f}%")
+pos_pct = (
+    (df_filtered["sentiment_label"] == "positive").mean() * 100
+    if not df_filtered.empty
+    else 0
+)
+neg_pct = (
+    (df_filtered["sentiment_label"] == "negative").mean() * 100
+    if not df_filtered.empty
+    else 0
+)
+c2.metric("✅ Positive", f"{pos_pct:.1f}%")
+c3.metric("❌ Negative", f"{neg_pct:.1f}%")
+c4.metric("⚪ Neutral", f"{100 - pos_pct - neg_pct:.1f}%")
 
 st.divider()
 
 # ─── Tabs ────────────────────────────────────────────────────────────────────
-tab1, tab2, tab3, tab4 = st.tabs(["🍩 Distribution", "📅 Trend", "🔤 Word Analysis", "💬 Top Comments"])
+tab1, tab2, tab3, tab4 = st.tabs(
+    ["🍩 Distribution", "📅 Trend", "🔤 Word Analysis", "💬 Top Comments"]
+)
 
 with tab1:
     col_donut, col_video = st.columns([1, 2])
@@ -110,22 +127,32 @@ with tab1:
                 .reset_index(name="count")
             )
             sent_pct = sent_by_vid.copy()
-            totals   = sent_by_vid.groupby("video_id")["count"].transform("sum")
+            totals = sent_by_vid.groupby("video_id")["count"].transform("sum")
             sent_pct["pct"] = (sent_by_vid["count"] / totals * 100).round(1)
 
             top_vids = (
                 df_filtered[df_filtered["sentiment_label"] == "positive"]
-                .groupby("video_id").size()
+                .groupby("video_id")
+                .size()
                 .nlargest(8)
                 .reset_index(name="positive_count")
                 .merge(df_videos[["video_id", "title"]], on="video_id", how="left")
             )
             if not top_vids.empty:
-                fig = px.bar(top_vids, x="positive_count", y="title", orientation="h",
-                             title="Top Videos by Positive Comments",
-                             color="positive_count", color_continuous_scale="Greens")
-                fig.update_layout(yaxis={"categoryorder": "total ascending"},
-                                  coloraxis_showscale=False, height=350)
+                fig = px.bar(
+                    top_vids,
+                    x="positive_count",
+                    y="title",
+                    orientation="h",
+                    title="Top Videos by Positive Comments",
+                    color="positive_count",
+                    color_continuous_scale="Greens",
+                )
+                fig.update_layout(
+                    yaxis={"categoryorder": "total ascending"},
+                    coloraxis_showscale=False,
+                    height=350,
+                )
                 st.plotly_chart(fig, use_container_width=True)
 
 with tab2:
@@ -136,15 +163,56 @@ with tab2:
 
 with tab3:
     st.subheader("🔤 Most Frequent Words by Sentiment")
-    STOPWORDS = {"the","a","an","is","are","was","và","của","trong","với","này",
-                 "đó","có","là","được","cho","bài","hát","video","i","to","this",
-                 "that","it","of","in","on","at","be","do","go","me","my","lắm",
-                 "quá","too","so","not","but","me","song","music"}
+    STOPWORDS = {
+        "the",
+        "a",
+        "an",
+        "is",
+        "are",
+        "was",
+        "và",
+        "của",
+        "trong",
+        "với",
+        "này",
+        "đó",
+        "có",
+        "là",
+        "được",
+        "cho",
+        "bài",
+        "hát",
+        "video",
+        "i",
+        "to",
+        "this",
+        "that",
+        "it",
+        "of",
+        "in",
+        "on",
+        "at",
+        "be",
+        "do",
+        "go",
+        "me",
+        "my",
+        "lắm",
+        "quá",
+        "too",
+        "so",
+        "not",
+        "but",
+        "song",
+        "music",
+    }
 
     def get_top_words(texts: pd.Series, n: int = 20) -> list[tuple[str, int]]:
         words: list[str] = []
         for t in texts.dropna():
-            words.extend([w for w in re.findall(r'\b\w{3,}\b', t.lower()) if w not in STOPWORDS])
+            words.extend(
+                [w for w in re.findall(r"\b\w{3,}\b", t.lower()) if w not in STOPWORDS]
+            )
         return Counter(words).most_common(n)
 
     col_pos, col_neg = st.columns(2)
@@ -154,34 +222,49 @@ with tab3:
     ]:
         with col:
             subset = df_filtered[df_filtered["sentiment_label"] == label]["text"]
-            words  = get_top_words(subset, 15)
+            words = get_top_words(subset, 15)
             if words:
                 wdf = pd.DataFrame(words, columns=["Word", "Count"])
-                fig = px.bar(wdf, x="Count", y="Word", orientation="h",
-                             title=f"Top {label.capitalize()} Words",
-                             color="Count", color_continuous_scale=color_scale)
-                fig.update_layout(yaxis={"categoryorder": "total ascending"},
-                                  coloraxis_showscale=False, height=380)
+                fig = px.bar(
+                    wdf,
+                    x="Count",
+                    y="Word",
+                    orientation="h",
+                    title=f"Top {label.capitalize()} Words",
+                    color="Count",
+                    color_continuous_scale=color_scale,
+                )
+                fig.update_layout(
+                    yaxis={"categoryorder": "total ascending"},
+                    coloraxis_showscale=False,
+                    height=380,
+                )
                 st.plotly_chart(fig, use_container_width=True)
             else:
                 st.info(f"No {label} comments in range.")
 
 with tab4:
     st.subheader("💬 Top Comments by Engagement")
-    for label, emoji, col_bg in [
+    for label, emoji, _col_bg in [
         ("positive", "✅", "#0a2a12"),
         ("negative", "❌", "#2a0a0a"),
     ]:
         st.markdown(f"**{emoji} {label.capitalize()} Comments**")
         top_subset = (
-            df_filtered[df_filtered["sentiment_label"] == label]
-            .nlargest(5, "like_count")[["author", "text", "like_count", "sentiment_score"]]
-            if "like_count" in df_filtered.columns else
-            df_filtered[df_filtered["sentiment_label"] == label]
-            .head(5)[["text", "sentiment_score"]]
+            df_filtered[df_filtered["sentiment_label"] == label].nlargest(
+                5, "like_count"
+            )[["author", "text", "like_count", "sentiment_score"]]
+            if "like_count" in df_filtered.columns
+            else df_filtered[df_filtered["sentiment_label"] == label].head(5)[
+                ["text", "sentiment_score"]
+            ]
         )
         if top_subset.empty:
             st.caption(f"No {label} comments in selected range.")
         else:
-            st.dataframe(top_subset.reset_index(drop=True), use_container_width=True, hide_index=True)
+            st.dataframe(
+                top_subset.reset_index(drop=True),
+                use_container_width=True,
+                hide_index=True,
+            )
         st.markdown("")
