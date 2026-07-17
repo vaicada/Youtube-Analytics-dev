@@ -255,7 +255,26 @@ pytest
 
 ---
 
-## 📊 Power BI Integration
+## 📊 Power BI Dashboard
+
+Dự án đi kèm với một Dashboard tương tác trên Power BI, giúp phân tích:
+- **Top 20 Videos** có lượt xem và độ tương tác cao nhất.
+- **Xu hướng đăng video và lượt xem** thay đổi theo từng tháng.
+- **Phân bố tỷ lệ ngôn ngữ** của các bài hát/video.
+
+![Power BI Dashboard Overview](docs/dashboard.png)
+
+### 🌍 Xem Dashboard Tương Tác Online
+Trải nghiệm dashboard trực tiếp trên trình duyệt mà không cần cài đặt phần mềm:
+👉 **[Bấm vào đây để xem Live Dashboard](https://app.powerbi.com/groups/me/reports/badede18-db01-4432-b9e0-25ff6e2e63cb/519f75418515bd7963d6?experience=power-bi)**
+
+### 📥 Tải về và Tương tác (Dành cho Developer)
+Bạn có thể tự mở file Dashboard trên máy để xem các DAX measure và model:
+👉 Tải file `youtube_analytics.pbix` trong thư mục dự án (Yêu cầu Power BI Desktop).
+
+---
+
+## 🛠️ Hướng dẫn tích hợp Python Script vào Power BI
 
 > **Phương án nhanh**: Dùng Python Script làm Data Source — paste code → Power BI tự tạo table.
 
